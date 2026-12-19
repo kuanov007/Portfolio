@@ -14,7 +14,7 @@ export function ProjectPreview({ visualType, title, ariaLabel }: ProjectPreviewP
         aria-label={
           ariaLabel ?? `${title} Java NIO event loop and Virtual Threads architecture diagram`
         }
-        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-black/[0.07] bg-[#F4F4F5] p-4 dark:border-white/[0.07] dark:bg-[#111114]"
+        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-black/[0.05] bg-[#F4F4F5]/70 p-4 dark:border-white/[0.05] dark:bg-[#09090B]/70"
       >
         <svg viewBox="0 0 380 140" className="h-full w-full max-w-[360px]" aria-hidden="true">
           <defs>
@@ -189,7 +189,7 @@ export function ProjectPreview({ visualType, title, ariaLabel }: ProjectPreviewP
       <div
         role="img"
         aria-label={ariaLabel ?? `${title} equipment and maintenance workflow architecture diagram`}
-        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-black/[0.07] bg-[#F4F4F5] p-4 dark:border-white/[0.07] dark:bg-[#111114]"
+        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-black/[0.05] bg-[#F4F4F5]/70 p-4 dark:border-white/[0.05] dark:bg-[#09090B]/70"
       >
         <svg viewBox="0 0 380 140" className="h-full w-full max-w-[360px]" aria-hidden="true">
           <defs>
@@ -321,7 +321,7 @@ export function ProjectPreview({ visualType, title, ariaLabel }: ProjectPreviewP
       <div
         role="img"
         aria-label={ariaLabel ?? `${title} financial workflow and regulatory integration diagram`}
-        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-black/[0.07] bg-[#F4F4F5] p-4 dark:border-white/[0.07] dark:bg-[#111114]"
+        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-black/[0.05] bg-[#F4F4F5]/70 p-4 dark:border-white/[0.05] dark:bg-[#09090B]/70"
       >
         <svg viewBox="0 0 380 140" className="h-full w-full max-w-[360px]" aria-hidden="true">
           <defs>
@@ -448,7 +448,7 @@ export function ProjectPreview({ visualType, title, ariaLabel }: ProjectPreviewP
       <div
         role="img"
         aria-label={ariaLabel ?? `${title} EV charging concurrent session architecture diagram`}
-        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-black/[0.07] bg-[#F4F4F5] p-4 dark:border-white/[0.07] dark:bg-[#111114]"
+        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-black/[0.05] bg-[#F4F4F5]/70 p-4 dark:border-white/[0.05] dark:bg-[#09090B]/70"
       >
         <svg viewBox="0 0 380 140" className="h-full w-full max-w-[360px]" aria-hidden="true">
           <defs>
@@ -574,7 +574,7 @@ export function ProjectPreview({ visualType, title, ariaLabel }: ProjectPreviewP
       <div
         role="img"
         aria-label={ariaLabel ?? `${title} assessment and AWS S3 storage architecture diagram`}
-        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-black/[0.07] bg-[#F4F4F5] p-4 dark:border-white/[0.07] dark:bg-[#111114]"
+        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-black/[0.05] bg-[#F4F4F5]/70 p-4 dark:border-white/[0.05] dark:bg-[#09090B]/70"
       >
         <svg viewBox="0 0 380 140" className="h-full w-full max-w-[360px]" aria-hidden="true">
           <defs>

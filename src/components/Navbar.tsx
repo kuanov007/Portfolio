@@ -39,7 +39,7 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
   const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -57,16 +57,22 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
   };
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-colors duration-200 ${
-        scrolled
-          ? 'border-b border-black/[0.08] bg-[#FAFAFA]/85 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#09090B]/85'
-          : 'border-b border-transparent bg-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-end gap-4 px-4 sm:px-6 lg:justify-between lg:gap-8 lg:px-8">
-        {/* Zone 1: Navigation Links */}
-        <nav aria-label={t.nav.primaryNavAria} className="hidden lg:flex items-center gap-5">
+    <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center px-4 sm:top-5">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className={`pointer-events-auto flex h-12 items-center gap-1 rounded-full border px-2 backdrop-blur-md transition-all duration-300 ${
+          scrolled
+            ? 'border-black/[0.1] bg-white/80 shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:border-white/[0.1] dark:bg-[#0A0A0C]/75 dark:shadow-[0_12px_40px_rgba(0,0,0,0.55)]'
+            : 'border-black/[0.07] bg-white/60 dark:border-white/[0.08] dark:bg-white/[0.03]'
+        }`}
+      >
+        {/* Desktop Floating Links */}
+        <nav
+          aria-label={t.nav.primaryNavAria}
+          className="hidden lg:flex items-center gap-0.5 pl-1"
+        >
           {NAV_SECTIONS.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -78,48 +84,44 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                   handleNavigate(item.id);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1.5 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                className={`relative rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
                   isActive
                     ? 'text-zinc-950 dark:text-[#FAFAFA]'
-                    : 'text-zinc-600 hover:text-zinc-950 dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
+                    : 'text-zinc-600 hover:text-zinc-950 dark:text-[#8E8E93] dark:hover:text-[#FAFAFA]'
                 }`}
               >
-                {t.nav[item.id]}
                 {isActive && (
                   <motion.span
-                    layoutId="activeNavUnderline"
+                    layoutId="activeNavPill"
                     transition={{
-                      duration: prefersReducedMotion ? 0 : 0.2,
-                      ease: [0.16, 1, 0.3, 1],
+                      type: prefersReducedMotion ? 'tween' : 'spring',
+                      duration: prefersReducedMotion ? 0 : 0.38,
+                      bounce: 0.16,
                     }}
-                    className="absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#7C3AED] dark:bg-[#8B5CF6]"
+                    className="absolute inset-0 rounded-full bg-black/[0.055] dark:bg-white/[0.08]"
                   />
                 )}
+                <span className="relative z-10">{t.nav[item.id]}</span>
               </a>
             );
           })}
         </nav>
 
-        {/* Zone 3: Language Selector + Theme Toggle + Let's Talk Action */}
-        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <span
+          aria-hidden="true"
+          className="mx-1.5 hidden h-4 w-px bg-black/[0.08] lg:block dark:bg-white/[0.08]"
+        />
+
+        {/* Compact Controls */}
+        <div className="flex items-center gap-1 shrink-0">
           <LanguageSelector />
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
-          <a
-            href="#contact"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavigate('contact');
-            }}
-            className="hidden sm:inline-flex h-10 items-center justify-center rounded-lg bg-[#7C3AED] px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#6D28D9] dark:bg-[#8B5CF6] dark:hover:bg-[#7C3AED] whitespace-nowrap shrink-0"
-          >
-            {t.nav.letsTalk}
-          </a>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? t.nav.closeMenuAria : t.nav.openMenuAria}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-black/10 bg-white text-zinc-700 transition-colors hover:bg-zinc-100 lg:hidden dark:border-white/10 dark:bg-[#18181B] dark:text-zinc-300 dark:hover:bg-white/[0.06]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-700 transition-colors hover:bg-black/[0.05] hover:text-zinc-950 lg:hidden dark:text-[#8E8E93] dark:hover:bg-white/[0.08] dark:hover:text-[#FAFAFA]"
           >
             {mobileMenuOpen ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -128,19 +130,19 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
             )}
           </button>
         </div>
-      </div>
+      </motion.div>
 
-      {/* Mobile / Tablet Drawer */}
+      {/* Mobile / Tablet Floating Panel */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="border-b border-black/[0.08] bg-[#FAFAFA] px-4 py-4 lg:hidden dark:border-white/[0.08] dark:bg-[#111114]"
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-auto mt-2.5 w-full max-w-xs rounded-2xl border border-black/[0.08] bg-white/90 p-2 shadow-xl backdrop-blur-xl lg:hidden dark:border-white/[0.08] dark:bg-[#0D0D10]/90"
           >
-            <nav aria-label={t.nav.mobileNavAria} className="flex flex-col gap-1">
+            <nav aria-label={t.nav.mobileNavAria} className="flex flex-col gap-0.5">
               {NAV_SECTIONS.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -151,15 +153,15 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                       e.preventDefault();
                       handleNavigate(item.id);
                     }}
-                    className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 text-sm font-medium transition-colors ${
+                    className={`flex min-h-[42px] items-center justify-between rounded-xl px-3.5 text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-black/[0.04] text-zinc-950 dark:bg-white/[0.06] dark:text-[#FAFAFA]'
-                        : 'text-zinc-600 hover:bg-black/[0.03] hover:text-zinc-950 dark:text-[#A1A1AA] dark:hover:bg-white/[0.04] dark:hover:text-[#FAFAFA]'
+                        ? 'bg-black/[0.05] text-zinc-950 dark:bg-white/[0.07] dark:text-[#FAFAFA]'
+                        : 'text-zinc-600 hover:bg-black/[0.03] hover:text-zinc-950 dark:text-[#8E8E93] dark:hover:bg-white/[0.04] dark:hover:text-[#FAFAFA]'
                     }`}
                   >
                     <span>{t.nav[item.id]}</span>
                     {isActive && (
-                      <span className="font-mono text-xs text-[#7C3AED] dark:text-[#8B5CF6]">
+                      <span className="font-mono text-[11px] text-[#7C3AED] dark:text-[#8B5CF6]">
                         {t.nav.activeLabel}
                       </span>
                     )}
@@ -167,11 +169,10 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                 );
               })}
 
-              {/* Compact Mobile Language Switcher */}
               <div
                 role="group"
                 aria-label={t.nav.languageSelectorAria}
-                className="mt-2 flex items-center gap-1.5 rounded-lg border border-black/[0.08] bg-white p-1 dark:border-white/[0.08] dark:bg-[#18181B]"
+                className="mt-2 flex items-center gap-1 rounded-xl border border-black/[0.06] bg-black/[0.02] p-1 dark:border-white/[0.06] dark:bg-white/[0.02]"
               >
                 {SUPPORTED_LOCALES.map((item) => {
                   const isSelected = item.code === locale;
@@ -181,28 +182,28 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
                       type="button"
                       onClick={() => setLocale(item.code)}
                       aria-pressed={isSelected}
-                      className={`flex-1 rounded-md py-2 font-mono text-xs font-medium transition-colors ${
+                      className={`relative flex-1 rounded-lg py-2 font-mono text-xs font-medium transition-colors ${
                         isSelected
-                          ? 'bg-[#7C3AED] text-white dark:bg-[#8B5CF6]'
-                          : 'text-zinc-600 hover:text-zinc-950 dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA]'
+                          ? 'text-zinc-950 dark:text-[#FAFAFA]'
+                          : 'text-zinc-500 hover:text-zinc-950 dark:text-[#8E8E93] dark:hover:text-[#FAFAFA]'
                       }`}
                     >
-                      {item.shortLabel}
+                      {isSelected && (
+                        <motion.span
+                          layoutId="mobileLocalePill"
+                          transition={{
+                            type: prefersReducedMotion ? 'tween' : 'spring',
+                            duration: prefersReducedMotion ? 0 : 0.3,
+                            bounce: 0.15,
+                          }}
+                          className="absolute inset-0 rounded-lg bg-white shadow-sm dark:bg-white/[0.1]"
+                        />
+                      )}
+                      <span className="relative z-10">{item.shortLabel}</span>
                     </button>
                   );
                 })}
               </div>
-
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavigate('contact');
-                }}
-                className="mt-2 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#7C3AED] px-4 text-sm font-medium text-white transition-colors hover:bg-[#6D28D9] dark:bg-[#8B5CF6] dark:hover:bg-[#7C3AED]"
-              >
-                {t.nav.letsTalk}
-              </a>
             </nav>
           </motion.div>
         )}

@@ -56,34 +56,34 @@ export function Terminal() {
       if (current >= totalSteps) {
         window.clearInterval(timer);
       }
-    }, 280);
+    }, 260);
 
     return () => window.clearInterval(timer);
   }, [prefersReducedMotion, replayCount, terminalEntries.length]);
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-xl border border-black/[0.12] bg-[#111114] shadow-2xl shadow-black/15 dark:border-white/[0.1] dark:bg-[#111114] dark:shadow-black/60">
-      {/* Terminal Window Header */}
-      <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#18181B] px-4 py-3">
-        <div className="flex items-center gap-2" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+    <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-[#0B0B0E] shadow-[0_24px_60px_-20px_rgba(0,0,0,0.22)] dark:border-white/[0.07] dark:bg-[#0B0B0E]/90 dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)]">
+      {/* Window Header */}
+      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/12" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/12" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/12" />
         </div>
-        <span className="font-mono text-xs text-[#A1A1AA]">azamat-kuanov — zsh</span>
+        <span className="font-mono text-[11px] text-[#8E8E93]">azamat-kuanov — zsh</span>
         <button
           type="button"
           onClick={() => setReplayCount((c) => c + 1)}
           aria-label={t.terminal.replayAria}
           title={t.terminal.replayAria}
-          className="inline-flex h-7 w-7 items-center justify-center rounded text-[#A1A1AA] transition-colors hover:bg-white/[0.06] hover:text-[#FAFAFA]"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#8E8E93] transition-colors hover:bg-white/[0.06] hover:text-[#FAFAFA]"
         >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+          <RotateCcw className="h-3 w-3" aria-hidden="true" />
         </button>
       </div>
 
       {/* Terminal Body */}
-      <div className="flex flex-1 flex-col justify-between p-5 font-mono text-[13px] leading-relaxed sm:p-6">
+      <div className="flex flex-1 flex-col justify-between p-5 font-mono text-[12.5px] leading-relaxed sm:p-6">
         <div className="space-y-3.5">
           {terminalEntries.map((entry, idx) => {
             const cmdStep = idx * 2 + 1;
@@ -99,7 +99,7 @@ export function Terminal() {
                   <span className="text-[#8B5CF6]" aria-hidden="true">
                     $
                   </span>
-                  <span className="text-emerald-400/90">{entry.command}</span>
+                  <span className="text-zinc-300">{entry.command}</span>
                 </div>
 
                 {showOut && (
@@ -117,7 +117,7 @@ export function Terminal() {
                             ? 'text-[#C4B5FD]'
                             : line.tone === 'highlight'
                               ? 'text-[#FAFAFA]'
-                              : 'text-[#A1A1AA]'
+                              : 'text-[#8E8E93]'
                         }
                       >
                         {line.text}
@@ -134,12 +134,15 @@ export function Terminal() {
               <span className="text-[#8B5CF6]" aria-hidden="true">
                 $
               </span>
-              <span aria-hidden="true" className="inline-block h-4 w-2 bg-[#8B5CF6]/80" />
+              <span
+                aria-hidden="true"
+                className="animate-cursor-blink inline-block h-3.5 w-1.5 bg-[#8B5CF6]/90"
+              />
             </div>
           )}
         </div>
 
-        <div className="mt-6 border-t border-white/[0.07] pt-3.5 text-[11px] text-[#71717A]">
+        <div className="mt-6 border-t border-white/[0.06] pt-3.5 text-[11px] text-[#6E6E73]">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span>@RestController · @Transactional · Flyway</span>
             <span>{t.terminal.locationLabel}</span>

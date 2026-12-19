@@ -126,45 +126,48 @@ export function Contact({ onNotify }: ContactProps) {
     }
   };
 
+  const inputBaseClass =
+    'mt-2 w-full rounded-xl border bg-black/[0.015] px-4 py-3 text-sm text-zinc-950 placeholder:text-zinc-400 transition-colors disabled:opacity-60 dark:bg-white/[0.02] dark:text-[#FAFAFA] dark:placeholder:text-[#52525B]';
+
   return (
     <section
       id="contact"
-      className="border-b border-black/[0.08] bg-[#F4F4F5]/60 py-20 sm:py-24 dark:border-white/[0.08] dark:bg-[#111114]/60"
+      className="border-b border-black/[0.06] py-24 sm:py-32 dark:border-white/[0.06]"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 16, filter: 'blur(4px)' }}
+          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl"
         >
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#7C3AED] dark:text-[#8B5CF6]">
+          <p className="font-mono text-xs tracking-[0.12em] text-zinc-500 dark:text-[#8E8E93]">
             {t.contact.eyebrow}
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-[#FAFAFA]">
+          <h2 className="mt-3.5 text-3xl font-bold tracking-[-0.025em] text-zinc-950 sm:text-4xl dark:text-[#FAFAFA]">
             {t.contact.heading}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-[#A1A1AA]">
+          <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-[#8E8E93]">
             {t.contact.subheading}
           </p>
         </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left Column: Contact Form */}
+        <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Minimalist Contact Form (Preserves EmailJS integration) */}
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="rounded-xl border border-black/[0.08] bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#18181B] lg:col-span-7"
+            transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                    className="block text-xs font-medium text-zinc-600 dark:text-[#8E8E93]"
                   >
                     {t.contact.form.nameLabel}
                   </label>
@@ -179,10 +182,10 @@ export function Contact({ onNotify }: ContactProps) {
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     placeholder={t.contact.form.namePlaceholder}
-                    className={`mt-1.5 w-full rounded-lg border bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 transition-colors disabled:opacity-60 dark:bg-[#111114] dark:text-[#FAFAFA] dark:placeholder:text-zinc-600 ${
+                    className={`${inputBaseClass} ${
                       errors.name
-                        ? 'border-red-500 dark:border-red-400'
-                        : 'border-black/10 focus:border-[#7C3AED] dark:border-white/10 dark:focus:border-[#8B5CF6]'
+                        ? 'border-red-500/80 dark:border-red-400/80'
+                        : 'border-black/[0.08] focus:border-[#7C3AED] dark:border-white/[0.08] dark:focus:border-[#8B5CF6]'
                     }`}
                   />
                   {errors.name && (
@@ -199,7 +202,7 @@ export function Contact({ onNotify }: ContactProps) {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                    className="block text-xs font-medium text-zinc-600 dark:text-[#8E8E93]"
                   >
                     {t.contact.form.emailLabel}
                   </label>
@@ -214,10 +217,10 @@ export function Contact({ onNotify }: ContactProps) {
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     placeholder={t.contact.form.emailPlaceholder}
-                    className={`mt-1.5 w-full rounded-lg border bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 transition-colors disabled:opacity-60 dark:bg-[#111114] dark:text-[#FAFAFA] dark:placeholder:text-zinc-600 ${
+                    className={`${inputBaseClass} ${
                       errors.email
-                        ? 'border-red-500 dark:border-red-400'
-                        : 'border-black/10 focus:border-[#7C3AED] dark:border-white/10 dark:focus:border-[#8B5CF6]'
+                        ? 'border-red-500/80 dark:border-red-400/80'
+                        : 'border-black/[0.08] focus:border-[#7C3AED] dark:border-white/[0.08] dark:focus:border-[#8B5CF6]'
                     }`}
                   />
                   {errors.email && (
@@ -235,7 +238,7 @@ export function Contact({ onNotify }: ContactProps) {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                  className="block text-xs font-medium text-zinc-600 dark:text-[#8E8E93]"
                 >
                   {t.contact.form.subjectLabel}
                 </label>
@@ -249,10 +252,10 @@ export function Contact({ onNotify }: ContactProps) {
                   aria-invalid={Boolean(errors.subject)}
                   aria-describedby={errors.subject ? 'contact-subject-error' : undefined}
                   placeholder={t.contact.form.subjectPlaceholder}
-                  className={`mt-1.5 w-full rounded-lg border bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 transition-colors disabled:opacity-60 dark:bg-[#111114] dark:text-[#FAFAFA] dark:placeholder:text-zinc-600 ${
+                  className={`${inputBaseClass} ${
                     errors.subject
-                      ? 'border-red-500 dark:border-red-400'
-                      : 'border-black/10 focus:border-[#7C3AED] dark:border-white/10 dark:focus:border-[#8B5CF6]'
+                      ? 'border-red-500/80 dark:border-red-400/80'
+                      : 'border-black/[0.08] focus:border-[#7C3AED] dark:border-white/[0.08] dark:focus:border-[#8B5CF6]'
                   }`}
                 />
                 {errors.subject && (
@@ -269,7 +272,7 @@ export function Contact({ onNotify }: ContactProps) {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
+                  className="block text-xs font-medium text-zinc-600 dark:text-[#8E8E93]"
                 >
                   {t.contact.form.messageLabel}
                 </label>
@@ -283,10 +286,10 @@ export function Contact({ onNotify }: ContactProps) {
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   placeholder={t.contact.form.messagePlaceholder}
-                  className={`mt-1.5 w-full resize-y rounded-lg border bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-950 placeholder:text-zinc-400 transition-colors disabled:opacity-60 dark:bg-[#111114] dark:text-[#FAFAFA] dark:placeholder:text-zinc-600 ${
+                  className={`${inputBaseClass} resize-y ${
                     errors.message
-                      ? 'border-red-500 dark:border-red-400'
-                      : 'border-black/10 focus:border-[#7C3AED] dark:border-white/10 dark:focus:border-[#8B5CF6]'
+                      ? 'border-red-500/80 dark:border-red-400/80'
+                      : 'border-black/[0.08] focus:border-[#7C3AED] dark:border-white/[0.08] dark:focus:border-[#8B5CF6]'
                   }`}
                 />
                 {errors.message && (
@@ -304,7 +307,7 @@ export function Contact({ onNotify }: ContactProps) {
                 <div
                   role="status"
                   aria-live="polite"
-                  className="flex items-start gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/[0.06] p-3.5 text-xs leading-relaxed text-emerald-900 dark:border-emerald-400/30 dark:bg-emerald-400/[0.08] dark:text-emerald-200"
+                  className="flex items-start gap-3 rounded-xl border border-emerald-500/25 bg-emerald-500/[0.05] p-3.5 text-xs leading-relaxed text-emerald-900 dark:border-emerald-400/25 dark:bg-emerald-400/[0.06] dark:text-emerald-200"
                 >
                   <CheckCircle2
                     className="mt-0.5 h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0"
@@ -320,7 +323,7 @@ export function Contact({ onNotify }: ContactProps) {
               {submissionState.type === 'error' && (
                 <div
                   role="alert"
-                  className="flex items-start gap-3 rounded-lg border border-red-500/30 bg-red-500/[0.06] p-3.5 text-xs leading-relaxed text-red-900 dark:border-red-400/30 dark:bg-red-400/[0.08] dark:text-red-200"
+                  className="flex items-start gap-3 rounded-xl border border-red-500/25 bg-red-500/[0.05] p-3.5 text-xs leading-relaxed text-red-900 dark:border-red-400/25 dark:bg-red-400/[0.06] dark:text-red-200"
                 >
                   <AlertCircle
                     className="mt-0.5 h-4 w-4 text-red-600 dark:text-red-400 shrink-0"
@@ -337,14 +340,14 @@ export function Contact({ onNotify }: ContactProps) {
                 </div>
               )}
 
-              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-xs text-zinc-500 dark:text-[#A1A1AA]">
+              <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-xs text-zinc-500 dark:text-[#6E6E73]">
                   {t.contact.form.helperNotePrefix} {DEVELOPER_PROFILE.contact.email}
                 </p>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-[#7C3AED] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#6D28D9] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#8B5CF6] dark:hover:bg-[#7C3AED] whitespace-nowrap shrink-0"
+                  className="group inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-zinc-200 whitespace-nowrap shrink-0"
                 >
                   {isSubmitting ? (
                     <>
@@ -353,7 +356,10 @@ export function Contact({ onNotify }: ContactProps) {
                     </>
                   ) : (
                     <>
-                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <Send
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
                       <span>{t.contact.form.submitButton}</span>
                     </>
                   )}
@@ -362,8 +368,8 @@ export function Contact({ onNotify }: ContactProps) {
             </form>
           </motion.div>
 
-          {/* Right Column: Direct Contact Cards */}
-          <div className="flex flex-col gap-4 lg:col-span-5">
+          {/* Right Column: Quiet Hairline Direct Contact Rows */}
+          <div className="divide-y divide-black/[0.06] border-t border-black/[0.06] lg:col-span-5 lg:mt-5 dark:divide-white/[0.06] dark:border-white/[0.06]">
             {SOCIAL_LINKS.map((social, idx) => (
               <motion.a
                 key={social.id}
@@ -371,31 +377,32 @@ export function Contact({ onNotify }: ContactProps) {
                 target={social.external ? '_blank' : undefined}
                 rel={social.external ? 'noopener noreferrer' : undefined}
                 aria-label={`${social.label}: ${social.handle}`}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{
                   duration: prefersReducedMotion ? 0 : 0.35,
-                  delay: prefersReducedMotion ? 0 : idx * 0.06,
+                  delay: prefersReducedMotion ? 0 : idx * 0.05,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="group flex items-center justify-between gap-4 rounded-xl border border-black/[0.08] bg-white p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-black/15 dark:border-white/[0.08] dark:bg-[#18181B] dark:hover:border-white/15"
+                className="group flex items-center justify-between gap-4 py-5 transition-colors duration-150"
               >
                 <div className="flex min-w-0 items-center gap-4">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-black/[0.08] bg-zinc-50 text-zinc-700 transition-colors group-hover:border-[#7C3AED]/30 group-hover:text-[#7C3AED] dark:border-white/[0.08] dark:bg-[#111114] dark:text-[#A1A1AA] dark:group-hover:border-[#8B5CF6]/40 dark:group-hover:text-[#8B5CF6] shrink-0">
-                    <SocialBrandIcon id={social.id} className="h-5 w-5" />
-                  </div>
+                  <SocialBrandIcon
+                    id={social.id}
+                    className="h-4 w-4 text-zinc-500 transition-colors duration-150 group-hover:text-[#7C3AED] dark:text-[#6E6E73] dark:group-hover:text-[#8B5CF6] shrink-0"
+                  />
                   <div className="min-w-0">
-                    <span className="text-sm font-semibold text-zinc-950 dark:text-[#FAFAFA]">
+                    <span className="text-sm font-medium text-zinc-950 dark:text-[#FAFAFA]">
                       {social.label}
                     </span>
-                    <p className="mt-0.5 truncate font-mono text-xs text-zinc-600 dark:text-[#A1A1AA]">
+                    <p className="mt-0.5 truncate font-mono text-xs text-zinc-500 dark:text-[#8E8E93]">
                       {social.handle}
                     </p>
                   </div>
                 </div>
                 <ArrowUpRight
-                  className="h-4 w-4 text-zinc-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-900 dark:text-zinc-500 dark:group-hover:text-[#FAFAFA] shrink-0"
+                  className="h-4 w-4 text-zinc-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-zinc-950 dark:text-[#6E6E73] dark:group-hover:text-[#FAFAFA] shrink-0"
                   aria-hidden="true"
                 />
               </motion.a>

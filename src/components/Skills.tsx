@@ -21,33 +21,33 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="border-b border-black/[0.08] py-20 sm:py-24 dark:border-white/[0.08]"
+      className="border-b border-black/[0.06] py-24 sm:py-32 dark:border-white/[0.06]"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-6">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <div className="flex flex-col gap-8">
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 16, filter: 'blur(4px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-2xl"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#7C3AED] dark:text-[#8B5CF6]">
+            <p className="font-mono text-xs tracking-[0.12em] text-zinc-500 dark:text-[#8E8E93]">
               {t.skills.eyebrow}
             </p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl dark:text-[#FAFAFA]">
+            <h2 className="mt-3.5 text-3xl font-bold tracking-[-0.025em] text-zinc-950 sm:text-4xl dark:text-[#FAFAFA]">
               {t.skills.heading}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-[#A1A1AA]">
+            <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-[#8E8E93]">
               {t.skills.subheading}
             </p>
           </motion.div>
 
-          {/* Interactive Category Filter Segmented Bar */}
+          {/* Animated Hairline Filter Bar */}
           <div
             role="tablist"
             aria-label={t.skills.filterAria}
-            className="flex flex-wrap items-center gap-1.5 self-start rounded-lg border border-black/[0.08] bg-zinc-100/80 p-1 dark:border-white/[0.08] dark:bg-[#111114]"
+            className="flex flex-wrap items-center gap-1 self-start rounded-full border border-black/[0.07] bg-black/[0.02] p-1 dark:border-white/[0.07] dark:bg-white/[0.02]"
           >
             {(['All', ...SKILL_CATEGORIES] as FilterOption[]).map((category) => {
               const isSelected = selectedCategory === category;
@@ -60,59 +60,68 @@ export function Skills() {
                   type="button"
                   aria-selected={isSelected}
                   onClick={() => setSelectedCategory(category)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
                     isSelected
-                      ? 'bg-[#7C3AED] text-white dark:bg-[#8B5CF6]'
-                      : 'text-zinc-600 hover:bg-black/[0.04] hover:text-zinc-950 dark:text-[#A1A1AA] dark:hover:bg-white/[0.05] dark:hover:text-[#FAFAFA]'
+                      ? 'text-zinc-950 dark:text-[#FAFAFA]'
+                      : 'text-zinc-500 hover:text-zinc-950 dark:text-[#8E8E93] dark:hover:text-[#FAFAFA]'
                   }`}
                 >
-                  {label}
+                  {isSelected && (
+                    <motion.span
+                      layoutId="activeSkillTab"
+                      transition={{
+                        type: prefersReducedMotion ? 'tween' : 'spring',
+                        duration: prefersReducedMotion ? 0 : 0.34,
+                        bounce: 0.16,
+                      }}
+                      className="absolute inset-0 rounded-full bg-white shadow-sm ring-1 ring-black/[0.06] dark:bg-white/[0.09] dark:ring-white/[0.08]"
+                    />
+                  )}
+                  <span className="relative z-10">{label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-10 space-y-10">
+        {/* Clean Hairline Rows Grouped by Category */}
+        <div className="mt-14 divide-y divide-black/[0.06] border-t border-black/[0.06] dark:divide-white/[0.06] dark:border-white/[0.06]">
           {visibleCategories.map((category) => {
             const categorySkills = SKILLS_LIST.filter((s) => s.category === category);
             const localizedCategory = t.skills.categories[category];
             return (
-              <div key={category} className="space-y-4">
-                <div className="flex items-center justify-between border-b border-black/[0.06] pb-3 dark:border-white/[0.06]">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-800 dark:text-zinc-200">
+              <div
+                key={category}
+                className="grid grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:gap-12"
+              >
+                <div className="flex items-baseline justify-between lg:col-span-4 lg:block">
+                  <h3 className="text-sm font-medium text-zinc-950 dark:text-[#FAFAFA]">
                     {localizedCategory}
                   </h3>
-                  <span className="font-mono text-xs tabular-nums text-zinc-500 dark:text-[#A1A1AA]">
+                  <span className="font-mono text-xs tabular-nums text-zinc-400 lg:mt-1 lg:block dark:text-[#6E6E73]">
                     {categorySkills.length}
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:col-span-8">
                   {categorySkills.map((skill, idx) => (
                     <motion.div
                       key={skill.id}
-                      initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.15 }}
                       transition={{
-                        duration: prefersReducedMotion ? 0 : 0.3,
-                        delay: prefersReducedMotion ? 0 : Math.min(idx * 0.03, 0.18),
+                        duration: prefersReducedMotion ? 0 : 0.28,
+                        delay: prefersReducedMotion ? 0 : Math.min(idx * 0.025, 0.15),
                         ease: [0.16, 1, 0.3, 1],
                       }}
-                      className="group flex items-center gap-3.5 rounded-xl border border-black/[0.08] bg-white p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-black/15 dark:border-white/[0.08] dark:bg-[#18181B] dark:hover:border-white/15"
+                      className="group flex items-center gap-3 text-zinc-700 transition-colors duration-150 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-[#FAFAFA]"
                     >
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-black/[0.07] bg-zinc-50 text-zinc-700 transition-colors duration-150 group-hover:border-[#7C3AED]/30 group-hover:text-[#7C3AED] dark:border-white/[0.07] dark:bg-[#111114] dark:text-[#A1A1AA] dark:group-hover:border-[#8B5CF6]/40 dark:group-hover:text-[#8B5CF6] shrink-0">
-                        <SkillIcon iconKey={skill.iconKey} className="h-4 w-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <div className="truncate text-sm font-semibold text-zinc-950 dark:text-[#FAFAFA]">
-                          {skill.name}
-                        </div>
-                        <div className="truncate text-xs text-zinc-500 dark:text-[#A1A1AA]">
-                          {localizedCategory}
-                        </div>
-                      </div>
+                      <SkillIcon
+                        iconKey={skill.iconKey}
+                        className="h-4 w-4 text-zinc-400 transition-colors duration-150 group-hover:text-[#7C3AED] dark:text-[#6E6E73] dark:group-hover:text-[#8B5CF6] shrink-0"
+                      />
+                      <span className="truncate text-sm font-medium">{skill.name}</span>
                     </motion.div>
                   ))}
                 </div>

@@ -4,25 +4,29 @@
 :root {
   --bg-primary: #fafafa;
   --bg-secondary: #f4f4f5;
-  --bg-card: #ffffff;
+  --bg-surface: #ffffff;
   --text-primary: #09090b;
-  --text-secondary: #52525b;
+  --text-secondary: #63636b;
   --accent: #7c3aed;
-  --accent-hover: #6d28d9;
-  --border-subtle: rgba(9, 9, 11, 0.08);
+  --accent-soft: rgba(124, 58, 237, 0.1);
+  --border-hairline: rgba(9, 9, 11, 0.07);
   --border-strong: rgba(9, 9, 11, 0.14);
+  --spotlight-fill: rgba(124, 58, 237, 0.05);
+  --spotlight-border: rgba(124, 58, 237, 0.28);
 }
 
 .dark {
   --bg-primary: #09090b;
-  --bg-secondary: #111114;
-  --bg-card: #18181b;
+  --bg-secondary: #0a0a0c;
+  --bg-surface: #0f0f12;
   --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
+  --text-secondary: #8e8e93;
   --accent: #8b5cf6;
-  --accent-hover: #7c3aed;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.15);
+  --accent-soft: rgba(139, 92, 246, 0.14);
+  --border-hairline: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --spotlight-fill: rgba(139, 92, 246, 0.07);
+  --spotlight-border: rgba(139, 92, 246, 0.34);
 }
 
 @layer base {
@@ -31,6 +35,8 @@
     background-color: var(--bg-primary);
     color: var(--text-primary);
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
@@ -61,8 +67,130 @@
   }
 }
 
+/* Faint ambient dot mesh behind the hero section */
+.hero-dot-mesh {
+  background-image: radial-gradient(rgba(9, 9, 11, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 35%, transparent 100%);
+}
+
+.dark .hero-dot-mesh {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+}
+
+/* Slow compositor-only ambient aura drift */
+@keyframes aura-drift-primary {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(-44%, 24px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes aura-drift-secondary {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(-32px, -18px, 0) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+.animate-aura-primary {
+  animation: aura-drift-primary 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-aura-secondary {
+  animation: aura-drift-secondary 24s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Terminal cursor blink */
+@keyframes cursor-blink {
+  0%,
+  45% {
+    opacity: 0.9;
+  }
+  55%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 1.15s ease-in-out infinite;
+}
+
+/* Lightweight CSS-variable driven cursor spotlight for cards */
+.spotlight-card {
+  position: relative;
+  --x: 50%;
+  --y: 50%;
+}
+
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    420px circle at var(--x) var(--y),
+    var(--spotlight-fill),
+    transparent 65%
+  );
+}
+
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(
+    320px circle at var(--x) var(--y),
+    var(--spotlight-border),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .animate-aura-primary,
+  .animate-aura-secondary,
+  .animate-cursor-blink {
+    animation: none;
+  }
+
+  .spotlight-card::before,
+  .spotlight-card::after {
+    display: none;
   }
 }

@@ -14,43 +14,46 @@ export function Footer({ onDownloadCv, isCheckingCv }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-12 sm:py-14">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-8 border-b border-black/[0.08] pb-10 lg:flex-row lg:items-start lg:justify-between dark:border-white/[0.08]">
+    <footer className="py-14 sm:py-16">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <div className="flex flex-col gap-10 border-b border-black/[0.06] pb-12 lg:flex-row lg:items-start lg:justify-between dark:border-white/[0.06]">
           <div className="max-w-sm">
             <a
               href="#home"
-              className="text-base font-bold tracking-tight text-zinc-950 dark:text-[#FAFAFA]"
+              className="text-sm font-bold tracking-tight text-zinc-950 dark:text-[#FAFAFA]"
             >
               {DEVELOPER_PROFILE.brandMark}
             </a>
-            <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-[#A1A1AA]">
+            <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-[#8E8E93]">
               {t.footer.tagline}
             </p>
             <button
               type="button"
               onClick={onDownloadCv}
               disabled={isCheckingCv}
-              className="mt-5 inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-black/10 bg-white px-4 py-2 text-xs font-medium text-zinc-900 transition-colors hover:bg-zinc-100 disabled:opacity-60 dark:border-white/10 dark:bg-[#18181B] dark:text-[#FAFAFA] dark:hover:bg-white/[0.06] whitespace-nowrap"
+              className="group mt-5 inline-flex min-h-[38px] items-center gap-2 rounded-full border border-black/[0.09] px-4 py-2 text-xs font-medium text-zinc-800 transition-colors hover:bg-black/[0.04] disabled:opacity-60 dark:border-white/[0.09] dark:text-[#FAFAFA] dark:hover:bg-white/[0.05] whitespace-nowrap"
             >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <Download
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-y-0.5"
+                aria-hidden="true"
+              />
               <span>{isCheckingCv ? t.hero.checkingCv : t.hero.downloadCv}</span>
             </button>
           </div>
 
-          <nav aria-label={t.footer.navAria} className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <nav aria-label={t.footer.navAria} className="flex flex-wrap items-center gap-x-6 gap-y-2.5">
             {NAV_SECTIONS.map((item) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="text-sm text-zinc-600 transition-colors hover:text-zinc-950 dark:text-[#A1A1AA] dark:hover:text-[#FAFAFA] whitespace-nowrap"
+                className="text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-950 dark:text-[#8E8E93] dark:hover:text-[#FAFAFA] whitespace-nowrap"
               >
                 {t.nav[item.id]}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
             {SOCIAL_LINKS.map((social) => (
               <a
                 key={social.id}
@@ -59,7 +62,7 @@ export function Footer({ onDownloadCv, isCheckingCv }: FooterProps) {
                 rel={social.external ? 'noopener noreferrer' : undefined}
                 aria-label={`${social.label}: ${social.handle}`}
                 title={`${social.label} — ${social.handle}`}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-black/[0.08] bg-white text-zinc-600 transition-colors hover:border-black/20 hover:text-zinc-950 dark:border-white/[0.08] dark:bg-[#18181B] dark:text-[#A1A1AA] dark:hover:border-white/20 dark:hover:text-[#FAFAFA]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-zinc-500 transition-all duration-150 hover:-translate-y-0.5 hover:bg-black/[0.04] hover:text-zinc-950 dark:text-[#8E8E93] dark:hover:bg-white/[0.06] dark:hover:text-[#FAFAFA]"
               >
                 <SocialBrandIcon id={social.id} className="h-4 w-4" />
               </a>
@@ -67,7 +70,7 @@ export function Footer({ onDownloadCv, isCheckingCv }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between dark:text-[#A1A1AA]">
+        <div className="mt-8 flex flex-col gap-2 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between dark:text-[#6E6E73]">
           <p className="tabular-nums">
             &copy; {currentYear} {DEVELOPER_PROFILE.name}. {t.footer.rightsReserved}
           </p>
