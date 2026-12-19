@@ -10,13 +10,41 @@ export interface ProjectItem {
   architectureNotes: string;
   technologies: string[];
   repoUrl: string | null;
-  visualType: 'toir' | 'treasury' | 'ev' | 'lms' | 'crm';
+  visualType: 'http-server' | 'toir' | 'treasury' | 'ev' | 'lms';
 }
 
 export const PROJECTS_LIST: ProjectItem[] = [
   {
-    id: 'toir',
+    id: 'custom-http-server',
     number: 'PROJECT 01',
+    title: 'Custom HTTP Server',
+    category: 'Low-Level Systems & Networking',
+    contextLabel: 'Independent Open-Source Project',
+    status: 'Completed',
+    description:
+      'A lightweight, non-blocking HTTP/1.1 server built from scratch in Java 21 without external frameworks to deeply understand event-driven I/O, low-level networking, and concurrency.',
+    contribution: [
+      'Architecture: Built an event-driven HTTP/1.1 server from scratch without frameworks (Java NIO).',
+      'Concurrent request handling: Implemented parallel request processing using Java 21 Virtual Threads without blocking the main thread.',
+      'HTTP requests: Wrote a parser and router supporting all main methods (GET, POST, PUT, DELETE, HEAD, OPTIONS).',
+      'Speed & efficiency: Added Keep-Alive support to reduce the overhead of opening a new connection for every request.',
+    ].join('\n'),
+    architectureNotes:
+      'Reactor-inspired non-blocking event loop dispatching OP_READ/OP_WRITE tasks to a Virtual Thread executor with selector.wakeup(), reusing ByteBuffer instances via a Buffer Pool, and automatically closing idle Keep-Alive TCP connections through a Connection Timeout Manager.',
+    technologies: [
+      'Java 21',
+      'Java NIO',
+      'Virtual Threads',
+      'HTTP/1.1',
+      'Networking',
+      'Low-Level Systems',
+    ],
+    repoUrl: 'https://github.com/kuanov007/Custom-Http-Server',
+    visualType: 'http-server',
+  },
+  {
+    id: 'toir',
+    number: 'PROJECT 02',
     title: 'TOIR',
     category: 'Enterprise Management Backend',
     contextLabel: 'Production Backend System',
@@ -33,7 +61,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
   },
   {
     id: 'treasury-financial-systems',
-    number: 'PROJECT 02',
+    number: 'PROJECT 03',
     title: 'Treasury & Financial Systems',
     category: 'Enterprise Financial Software',
     contextLabel: 'Production Backend System',
@@ -50,7 +78,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
   },
   {
     id: 'mynrg-ev-charging',
-    number: 'PROJECT 03',
+    number: 'PROJECT 04',
     title: 'MyNRG EV Charging',
     category: 'IoT & Backend Engineering',
     contextLabel: 'Production Backend System',
@@ -67,7 +95,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
   },
   {
     id: 'lms-platform',
-    number: 'PROJECT 04',
+    number: 'PROJECT 05',
     title: 'LMS Platform',
     category: 'Education Technology',
     contextLabel: 'Production Backend System',
@@ -81,22 +109,5 @@ export const PROJECTS_LIST: ProjectItem[] = [
     technologies: ['Java', 'Spring Boot', 'AWS S3', 'PostgreSQL'],
     repoUrl: null,
     visualType: 'lms',
-  },
-  {
-    id: 'crm-platform',
-    number: 'PROJECT 05',
-    title: 'CRM Platform',
-    category: 'Personal Backend Project',
-    contextLabel: 'Independent Personal Project',
-    status: 'In Progress',
-    description:
-      'A CRM application concept focused on customer management, business workflows, and structured data management.',
-    contribution:
-      'Independently designing and building the backend architecture, role-based Spring Security rules, PostgreSQL schema, and React frontend integration.',
-    architectureNotes:
-      'Personal full-stack engineering initiative focused on clean domain separation, JWT/Spring Security access control, and extensible customer pipeline modeling.',
-    technologies: ['Java', 'Spring Boot', 'PostgreSQL', 'Spring Security', 'React'],
-    repoUrl: null,
-    visualType: 'crm',
   },
 ];

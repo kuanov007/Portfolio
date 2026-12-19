@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { DEVELOPER_PROFILE } from '../data/profile';
 import type { Theme } from '../hooks/useTheme';
 import { SUPPORTED_LOCALES } from '../i18n/translations';
 import { useTranslation } from '../i18n/useTranslation';
@@ -65,20 +64,8 @@ export function Navbar({ activeSection, theme, onToggleTheme }: NavbarProps) {
           : 'border-b border-transparent bg-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
-        <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavigate('home');
-          }}
-          className="text-base font-bold tracking-tight text-zinc-950 transition-opacity hover:opacity-80 dark:text-[#FAFAFA] whitespace-nowrap shrink-0"
-        >
-          {DEVELOPER_PROFILE.brandMark}
-        </a>
-
-        {/* Zone 2: Navigation Links */}
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-end gap-4 px-4 sm:px-6 lg:justify-between lg:gap-8 lg:px-8">
+        {/* Zone 1: Navigation Links */}
         <nav aria-label={t.nav.primaryNavAria} className="hidden lg:flex items-center gap-5">
           {NAV_SECTIONS.map((item) => {
             const isActive = activeSection === item.id;

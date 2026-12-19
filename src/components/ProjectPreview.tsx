@@ -7,6 +7,183 @@ interface ProjectPreviewProps {
 }
 
 export function ProjectPreview({ visualType, title, ariaLabel }: ProjectPreviewProps) {
+  if (visualType === 'http-server') {
+    return (
+      <div
+        role="img"
+        aria-label={
+          ariaLabel ?? `${title} Java NIO event loop and Virtual Threads architecture diagram`
+        }
+        className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-black/[0.07] bg-[#F4F4F5] p-4 dark:border-white/[0.07] dark:bg-[#111114]"
+      >
+        <svg viewBox="0 0 380 140" className="h-full w-full max-w-[360px]" aria-hidden="true">
+          <defs>
+            <pattern id="grid-http" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path
+                d="M 20 0 L 0 0 0 20"
+                fill="none"
+                stroke="currentColor"
+                strokeOpacity="0.06"
+                strokeWidth="1"
+              />
+            </pattern>
+          </defs>
+          <rect width="380" height="140" fill="url(#grid-http)" className="text-zinc-500" />
+          {/* Event loop -> Selector -> Workers */}
+          <path d="M 96 64 L 132 64" stroke="#8B5CF6" strokeWidth="1.5" />
+          <path d="M 244 46 L 274 38 M 244 82 L 274 90" stroke="#8B5CF6" strokeWidth="1.3" />
+          {/* Wakeup feedback loop */}
+          <path
+            d="M 322 108 L 322 122 L 188 122 L 188 98"
+            stroke="currentColor"
+            strokeOpacity="0.28"
+            strokeWidth="1.2"
+            strokeDasharray="3 3"
+            fill="none"
+          />
+
+          <g transform="translate(14, 38)">
+            <rect
+              width="82"
+              height="52"
+              rx="6"
+              className="fill-white stroke-black/15 dark:fill-[#18181B] dark:stroke-white/15"
+              strokeWidth="1"
+            />
+            <text
+              x="41"
+              y="22"
+              textAnchor="middle"
+              className="fill-zinc-900 text-[9px] font-semibold dark:fill-[#FAFAFA]"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              TCP Client
+            </text>
+            <text
+              x="41"
+              y="36"
+              textAnchor="middle"
+              className="fill-zinc-500 text-[8px] dark:fill-[#A1A1AA]"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              Keep-Alive
+            </text>
+          </g>
+
+          <g transform="translate(132, 30)">
+            <rect
+              width="112"
+              height="68"
+              rx="6"
+              className="fill-white stroke-[#8B5CF6]/60 dark:fill-[#18181B]"
+              strokeWidth="1.2"
+            />
+            <text
+              x="56"
+              y="22"
+              textAnchor="middle"
+              className="fill-[#7C3AED] text-[9px] font-semibold dark:fill-[#A78BFA]"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              NIO Selector
+            </text>
+            <text
+              x="56"
+              y="36"
+              textAnchor="middle"
+              className="fill-zinc-500 text-[7.5px] dark:fill-[#A1A1AA]"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              OP_ACCEPT · READ
+            </text>
+            <text
+              x="56"
+              y="49"
+              textAnchor="middle"
+              className="fill-zinc-500 text-[7.5px] dark:fill-[#71717A]"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              OP_WRITE Loop
+            </text>
+            <text
+              x="56"
+              y="60"
+              textAnchor="middle"
+              className="fill-[#7C3AED]/80 text-[7px] dark:fill-[#A78BFA]/80"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              wakeup()
+            </text>
+          </g>
+
+          <g transform="translate(274, 16)">
+            <rect
+              width="94"
+              height="42"
+              rx="6"
+              className="fill-white stroke-black/15 dark:fill-[#18181B] dark:stroke-white/15"
+            />
+            <text
+              x="47"
+              y="19"
+              textAnchor="middle"
+              className="fill-zinc-900 text-[8.5px] font-semibold dark:fill-[#FAFAFA]"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              HTTP/1.1 Parser
+            </text>
+            <text
+              x="47"
+              y="32"
+              textAnchor="middle"
+              className="fill-zinc-500 text-[7.5px] dark:fill-[#A1A1AA]"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              Router &amp; Methods
+            </text>
+          </g>
+
+          <g transform="translate(274, 68)">
+            <rect
+              width="94"
+              height="40"
+              rx="6"
+              className="fill-white stroke-black/15 dark:fill-[#18181B] dark:stroke-white/15"
+            />
+            <text
+              x="47"
+              y="19"
+              textAnchor="middle"
+              className="fill-zinc-900 text-[8.5px] font-semibold dark:fill-[#FAFAFA]"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              Virtual Threads
+            </text>
+            <text
+              x="47"
+              y="31"
+              textAnchor="middle"
+              className="fill-zinc-500 text-[7.5px] dark:fill-[#A1A1AA]"
+              style={{ fontFamily: 'JetBrains Mono, monospace' }}
+            >
+              Java 21 Pool
+            </text>
+          </g>
+
+          <text
+            x="255"
+            y="133"
+            textAnchor="middle"
+            className="fill-zinc-500 text-[7.5px] dark:fill-[#71717A]"
+            style={{ fontFamily: 'JetBrains Mono, monospace' }}
+          >
+            Non-Blocking I/O &amp; Selector Wakeup
+          </text>
+        </svg>
+      </div>
+    );
+  }
+
   if (visualType === 'toir') {
     return (
       <div
@@ -393,8 +570,7 @@ export function ProjectPreview({ visualType, title, ariaLabel }: ProjectPreviewP
     );
   }
 
-  if (visualType === 'lms') {
-    return (
+  return (
       <div
         role="img"
         aria-label={ariaLabel ?? `${title} assessment and AWS S3 storage architecture diagram`}
@@ -517,129 +693,4 @@ export function ProjectPreview({ visualType, title, ariaLabel }: ProjectPreviewP
         </svg>
       </div>
     );
-  }
-
-  return (
-    <div
-      role="img"
-      aria-label={ariaLabel ?? `${title} personal CRM security and workflow diagram`}
-      className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-lg border border-black/[0.07] bg-[#F4F4F5] p-4 dark:border-white/[0.07] dark:bg-[#111114]"
-    >
-      <svg viewBox="0 0 380 140" className="h-full w-full max-w-[360px]" aria-hidden="true">
-        <defs>
-          <pattern id="grid-crm" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path
-              d="M 20 0 L 0 0 0 20"
-              fill="none"
-              stroke="currentColor"
-              strokeOpacity="0.06"
-              strokeWidth="1"
-            />
-          </pattern>
-        </defs>
-        <rect width="380" height="140" fill="url(#grid-crm)" className="text-zinc-500" />
-        <path d="M 92 70 L 128 70 M 224 52 L 262 38 M 224 88 L 262 102" stroke="#8B5CF6" strokeWidth="1.4" />
-
-        <g transform="translate(14, 46)">
-          <rect
-            width="78"
-            height="48"
-            rx="6"
-            className="fill-white stroke-black/15 dark:fill-[#18181B] dark:stroke-white/15"
-          />
-          <text
-            x="39"
-            y="22"
-            textAnchor="middle"
-            className="fill-zinc-900 text-[9px] font-semibold dark:fill-[#FAFAFA]"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
-          >
-            React UI
-          </text>
-          <text
-            x="39"
-            y="35"
-            textAnchor="middle"
-            className="fill-zinc-500 text-[8px] dark:fill-[#A1A1AA]"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
-          >
-            Client App
-          </text>
-        </g>
-
-        <g transform="translate(128, 38)">
-          <rect
-            width="96"
-            height="64"
-            rx="6"
-            className="fill-white stroke-[#8B5CF6]/55 dark:fill-[#18181B]"
-            strokeWidth="1.2"
-          />
-          <text
-            x="48"
-            y="25"
-            textAnchor="middle"
-            className="fill-[#7C3AED] text-[9px] font-semibold dark:fill-[#A78BFA]"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
-          >
-            Spring Security
-          </text>
-          <text
-            x="48"
-            y="40"
-            textAnchor="middle"
-            className="fill-zinc-500 text-[8px] dark:fill-[#A1A1AA]"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
-          >
-            Access Control
-          </text>
-          <text
-            x="48"
-            y="52"
-            textAnchor="middle"
-            className="fill-zinc-500 text-[8px] dark:fill-[#71717A]"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
-          >
-            Workflow API
-          </text>
-        </g>
-
-        <g transform="translate(262, 18)">
-          <rect
-            width="104"
-            height="40"
-            rx="6"
-            className="fill-white stroke-black/15 dark:fill-[#18181B] dark:stroke-white/15"
-          />
-          <text
-            x="52"
-            y="24"
-            textAnchor="middle"
-            className="fill-zinc-900 text-[9px] font-medium dark:fill-[#FAFAFA]"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
-          >
-            Customer Records
-          </text>
-        </g>
-
-        <g transform="translate(262, 82)">
-          <rect
-            width="104"
-            height="40"
-            rx="6"
-            className="fill-white stroke-black/15 dark:fill-[#18181B] dark:stroke-white/15"
-          />
-          <text
-            x="52"
-            y="24"
-            textAnchor="middle"
-            className="fill-zinc-900 text-[9px] font-medium dark:fill-[#FAFAFA]"
-            style={{ fontFamily: 'JetBrains Mono, monospace' }}
-          >
-            PostgreSQL
-          </text>
-        </g>
-      </svg>
-    </div>
-  );
 }

@@ -120,7 +120,11 @@ export interface TranslationSchema {
     architectureHeading: string;
     stackHeading: string;
     items: Record<
-      'toir' | 'treasury-financial-systems' | 'mynrg-ev-charging' | 'lms-platform' | 'crm-platform',
+      | 'custom-http-server'
+      | 'toir'
+      | 'treasury-financial-systems'
+      | 'mynrg-ev-charging'
+      | 'lms-platform',
       {
         number: string;
         category: string;
@@ -427,8 +431,25 @@ export const translations: Record<Locale, TranslationSchema> = {
       architectureHeading: 'Arxitektura qaydlari',
       stackHeading: 'Texnologiyalar steki',
       items: {
-        toir: {
+        'custom-http-server': {
           number: 'LOYIHA 01',
+          category: 'Past darajadagi tizimlar va tarmoq',
+          contextLabel: 'Mustaqil ochiq kodli loyiha',
+          status: 'Yakunlangan',
+          description:
+            "Hodisalarga asoslangan I/O, past darajadagi tarmoq va parallellikni chuqur o'rganish uchun tashqi freymvorklarsiz Java 21 da noldan yaratilgan yengil, bloklamaydigan HTTP/1.1 server.",
+          contribution: [
+            'Arxitektura: Tayyor freymvorklarsiz, noldan event-driven HTTP/1.1 server yozdim (Java NIO).',
+            "Ko'p so'rovni parallel boshqarish: Java 21 Virtual Threads yordamida asosiy oqimni bloklamasdan so'rovlarni parallel qayta ishlashni yo'lga qo'ydim.",
+            "HTTP so'rovlar: Barcha asosiy metodlar (GET, POST, PUT, DELETE, HEAD, OPTIONS) uchun parser va router yozdim.",
+            "Tezlik va samaradorlik: Keep-Alive qo'llab-quvvatlashini qo'shib, har bir so'rov uchun yangi ulanish ochish xarajatini kamaytirdim.",
+          ].join('\n'),
+          architectureNotes:
+            "OP_READ/OP_WRITE vazifalarini Virtual Threads bajaruvchisiga uzatuvchi event loop, GC yuklamasini kamaytirish uchun ByteBuffer larni qayta ishlatuvchi Buffer Pool hamda bo'sh Keep-Alive TCP ulanishlarini avtomatik yopuvchi Connection Timeout Manager arxitekturasi.",
+          previewAria: 'Custom HTTP Server Java NIO va Virtual Threads arxitektura diagrammasi',
+        },
+        toir: {
+          number: 'LOYIHA 02',
           category: 'Korporativ boshqaruv backendi',
           contextLabel: 'Ishlab chiqarish backend tizimi',
           status: 'Korporativ backend hissasi',
@@ -441,7 +462,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           previewAria: 'TOIR uskuna va texnik xizmat jarayoni arxitektura diagrammasi',
         },
         'treasury-financial-systems': {
-          number: 'LOYIHA 02',
+          number: 'LOYIHA 03',
           category: 'Korporativ moliyaviy dastur',
           contextLabel: 'Ishlab chiqarish backend tizimi',
           status: 'Korporativ backend hissasi',
@@ -454,7 +475,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           previewAria: 'Moliyaviy jarayon va nazorat tizimi integratsiyasi diagrammasi',
         },
         'mynrg-ev-charging': {
-          number: 'LOYIHA 03',
+          number: 'LOYIHA 04',
           category: 'IoT va backend muhandisligi',
           contextLabel: 'Ishlab chiqarish backend tizimi',
           status: 'Korporativ backend hissasi',
@@ -467,7 +488,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           previewAria: 'MyNRG EV Charging parallel sessiyalar arxitektura diagrammasi',
         },
         'lms-platform': {
-          number: 'LOYIHA 04',
+          number: 'LOYIHA 05',
           category: "Ta'lim texnologiyalari",
           contextLabel: 'Ishlab chiqarish backend tizimi',
           status: 'Korporativ backend hissasi',
@@ -478,19 +499,6 @@ export const translations: Record<Locale, TranslationSchema> = {
           architectureNotes:
             'PostgreSQL relyatsion metama’lumotlarini Amazon S3 obyekt xotirasi bilan bog‘lovchi media yuklash va baholash servisi.',
           previewAria: 'LMS Platform AWS S3 va baholash tizimi diagrammasi',
-        },
-        'crm-platform': {
-          number: 'LOYIHA 05',
-          category: 'Shaxsiy backend loyiha',
-          contextLabel: 'Mustaqil shaxsiy loyiha',
-          status: 'Jarayonda',
-          description:
-            "Mijozlarni boshqarish, biznes jarayonlar va tuzilmaviy ma'lumotlarni yuritishga yo'naltirilgan CRM ilova konsepsiyasi.",
-          contribution:
-            'Backend arxitekturasi, Spring Security rolga asoslangan kirish qoidalari, PostgreSQL sxemasi va React frontend integratsiyasini mustaqil loyihalash va ishlab chiqish.',
-          architectureNotes:
-            'Aniq domen ajratilishi, Spring Security kirish nazorati va kengaytiriladigan mijozlar oqimini modellashtirishga qaratilgan shaxsiy full-stack loyiha.',
-          previewAria: 'Shaxsiy CRM Platform xavfsizlik va jarayonlar diagrammasi',
         },
       },
     },
@@ -863,8 +871,25 @@ export const translations: Record<Locale, TranslationSchema> = {
       architectureHeading: 'Заметки по архитектуре',
       stackHeading: 'Технологический стек',
       items: {
-        toir: {
+        'custom-http-server': {
           number: 'ПРОЕКТ 01',
+          category: 'Низкоуровневые системы и сети',
+          contextLabel: 'Независимый open-source проект',
+          status: 'Завершён',
+          description:
+            'Легковесный неблокирующий HTTP/1.1 сервер, написанный с нуля на Java 21 без внешних фреймворков для глубокого изучения событийно-ориентированного I/O, сетевого взаимодействия и многопоточности.',
+          contribution: [
+            'Архитектура: Написал event-driven HTTP/1.1 сервер с нуля без готовых фреймворков (Java NIO).',
+            'Параллельная обработка запросов: Настроил параллельную обработку запросов с помощью Java 21 Virtual Threads без блокировки основного потока.',
+            'HTTP-запросы: Реализовал парсер и роутер для всех основных методов (GET, POST, PUT, DELETE, HEAD, OPTIONS).',
+            'Скорость и эффективность: Добавил поддержку Keep-Alive, снизив накладные расходы на открытие нового соединения для каждого запроса.',
+          ].join('\n'),
+          architectureNotes:
+            'Цикл событий, передающий задачи OP_READ/OP_WRITE в Virtual Threads executor с координацией selector.wakeup(), переиспользующий ByteBuffer через Buffer Pool и автоматически закрывающий простаивающие Keep-Alive соединения с помощью Connection Timeout Manager.',
+          previewAria: 'Схема архитектуры Custom HTTP Server на Java NIO и Virtual Threads',
+        },
+        toir: {
+          number: 'ПРОЕКТ 02',
           category: 'Корпоративный backend управления',
           contextLabel: 'Продакшн backend-система',
           status: 'Вклад в корпоративный backend',
@@ -877,7 +902,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           previewAria: 'Схема архитектуры оборудования и процессов ТО в TOIR',
         },
         'treasury-financial-systems': {
-          number: 'ПРОЕКТ 02',
+          number: 'ПРОЕКТ 03',
           category: 'Корпоративное финансовое ПО',
           contextLabel: 'Продакшн backend-система',
           status: 'Вклад в корпоративный backend',
@@ -890,7 +915,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           previewAria: 'Диаграмма финансовых процессов и государственных интеграций',
         },
         'mynrg-ev-charging': {
-          number: 'ПРОЕКТ 03',
+          number: 'ПРОЕКТ 04',
           category: 'IoT и backend-инженерия',
           contextLabel: 'Продакшн backend-система',
           status: 'Вклад в корпоративный backend',
@@ -903,7 +928,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           previewAria: 'Схема архитектуры параллельных зарядных сессий MyNRG EV Charging',
         },
         'lms-platform': {
-          number: 'ПРОЕКТ 04',
+          number: 'ПРОЕКТ 05',
           category: 'Образовательные технологии',
           contextLabel: 'Продакшн backend-система',
           status: 'Вклад в корпоративный backend',
@@ -914,19 +939,6 @@ export const translations: Record<Locale, TranslationSchema> = {
           architectureNotes:
             'Сервис оценки и обработки медиафайлов, связывающий реляционные метаданные PostgreSQL с объектным хранилищем Amazon S3.',
           previewAria: 'Диаграмма архитектуры LMS Platform и хранилища AWS S3',
-        },
-        'crm-platform': {
-          number: 'ПРОЕКТ 05',
-          category: 'Личный backend-проект',
-          contextLabel: 'Независимый личный проект',
-          status: 'В разработке',
-          description:
-            'Концепт CRM-приложения для управления клиентами, бизнес-процессами и структурированной работы с данными.',
-          contribution:
-            'Самостоятельно проектирую и разрабатываю backend-архитектуру, правила доступа Spring Security, схему PostgreSQL и интеграцию с React.',
-          architectureNotes:
-            'Личный full-stack проект, сфокусированный на чистом разделении доменов, ролевой модели безопасности и гибком моделировании клиентских воронок.',
-          previewAria: 'Диаграмма безопасности и процессов личного проекта CRM Platform',
         },
       },
     },
@@ -1297,8 +1309,25 @@ export const translations: Record<Locale, TranslationSchema> = {
       architectureHeading: 'Architecture Notes',
       stackHeading: 'Technology Stack',
       items: {
-        toir: {
+        'custom-http-server': {
           number: 'PROJECT 01',
+          category: 'Low-Level Systems & Networking',
+          contextLabel: 'Independent Open-Source Project',
+          status: 'Completed',
+          description:
+            'A lightweight, non-blocking HTTP/1.1 server built from scratch in Java 21 without external frameworks to deeply understand event-driven I/O, low-level networking, and concurrency.',
+          contribution: [
+            'Architecture: Built an event-driven HTTP/1.1 server from scratch without frameworks (Java NIO).',
+            'Concurrent request handling: Implemented parallel request processing using Java 21 Virtual Threads without blocking the main thread.',
+            'HTTP requests: Wrote a parser and router supporting all main methods (GET, POST, PUT, DELETE, HEAD, OPTIONS).',
+            'Speed & efficiency: Added Keep-Alive support to reduce the overhead of opening a new connection for every request.',
+          ].join('\n'),
+          architectureNotes:
+            'Reactor-inspired non-blocking event loop dispatching OP_READ/OP_WRITE tasks to a Virtual Thread executor with selector.wakeup(), reusing ByteBuffer instances via a Buffer Pool, and automatically closing idle Keep-Alive TCP connections through a Connection Timeout Manager.',
+          previewAria: 'Custom HTTP Server Java NIO and Virtual Threads architecture diagram',
+        },
+        toir: {
+          number: 'PROJECT 02',
           category: 'Enterprise Management Backend',
           contextLabel: 'Production Backend System',
           status: 'Enterprise Backend Contribution',
@@ -1311,7 +1340,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           previewAria: 'TOIR equipment and maintenance workflow architecture diagram',
         },
         'treasury-financial-systems': {
-          number: 'PROJECT 02',
+          number: 'PROJECT 03',
           category: 'Enterprise Financial Software',
           contextLabel: 'Production Backend System',
           status: 'Enterprise Backend Contribution',
@@ -1324,7 +1353,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           previewAria: 'Treasury & Financial Systems workflow and regulatory integration diagram',
         },
         'mynrg-ev-charging': {
-          number: 'PROJECT 03',
+          number: 'PROJECT 04',
           category: 'IoT & Backend Engineering',
           contextLabel: 'Production Backend System',
           status: 'Enterprise Backend Contribution',
@@ -1337,7 +1366,7 @@ export const translations: Record<Locale, TranslationSchema> = {
           previewAria: 'MyNRG EV Charging concurrent session architecture diagram',
         },
         'lms-platform': {
-          number: 'PROJECT 04',
+          number: 'PROJECT 05',
           category: 'Education Technology',
           contextLabel: 'Production Backend System',
           status: 'Enterprise Backend Contribution',
@@ -1348,19 +1377,6 @@ export const translations: Record<Locale, TranslationSchema> = {
           architectureNotes:
             'Stateless media upload and assessment service pairing PostgreSQL relational metadata with Amazon S3 object storage.',
           previewAria: 'LMS Platform assessment and AWS S3 storage architecture diagram',
-        },
-        'crm-platform': {
-          number: 'PROJECT 05',
-          category: 'Personal Backend Project',
-          contextLabel: 'Independent Personal Project',
-          status: 'In Progress',
-          description:
-            'A CRM application concept focused on customer management, business workflows, and structured data management.',
-          contribution:
-            'Independently designing and building the backend architecture, role-based Spring Security rules, PostgreSQL schema, and React frontend integration.',
-          architectureNotes:
-            'Personal full-stack engineering initiative focused on clean domain separation, JWT/Spring Security access control, and extensible customer pipeline modeling.',
-          previewAria: 'CRM Platform personal security and workflow diagram',
         },
       },
     },

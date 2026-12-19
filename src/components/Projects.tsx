@@ -26,6 +26,35 @@ export function Projects() {
     return t.projects.items[id as keyof typeof t.projects.items];
   };
 
+  const renderContribution = (text: string, sizeClass: string, spacingClass: string) => {
+    const lines = text.split('\n').filter(Boolean);
+    if (lines.length === 1) {
+      return (
+        <p className={`mt-1.5 leading-relaxed ${sizeClass}`}>
+          {text}
+        </p>
+      );
+    }
+    return (
+      <div className={`mt-1.5 ${spacingClass} leading-relaxed ${sizeClass}`}>
+        {lines.map((line) => {
+          const separatorIdx = line.indexOf(':');
+          if (separatorIdx === -1) {
+            return <p key={line}>{line}</p>;
+          }
+          const label = line.slice(0, separatorIdx + 1);
+          const body = line.slice(separatorIdx + 1);
+          return (
+            <p key={line}>
+              <span className="font-semibold text-zinc-900 dark:text-[#FAFAFA]">{label}</span>
+              {body}
+            </p>
+          );
+        })}
+      </div>
+    );
+  };
+
   return (
     <section
       id="projects"
@@ -72,7 +101,17 @@ export function Projects() {
                   {/* Clean Unboxed Metadata Line */}
                   <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-zinc-500 dark:text-[#A1A1AA]">
                     <span className="text-[#7C3AED] dark:text-[#8B5CF6]">{localized.number}</span>
-                    <span>{localized.status}</span>
+                    <span
+                      className={
+                        project.status === 'In Progress'
+                          ? 'text-[#7C3AED] dark:text-[#A78BFA]'
+                          : project.status === 'Completed'
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : undefined
+                      }
+                    >
+                      {localized.status}
+                    </span>
                   </div>
 
                   {/* Custom Technical Preview */}
@@ -100,9 +139,11 @@ export function Projects() {
                     <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500 dark:text-[#A1A1AA]">
                       {t.projects.contributionHeading}
                     </p>
-                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
-                      {localized.contribution}
-                    </p>
+                    {renderContribution(
+                      localized.contribution,
+                      'text-xs text-zinc-600 dark:text-zinc-300',
+                      'space-y-1.5',
+                    )}
                   </div>
 
                   {/* Technology Stack */}
@@ -187,7 +228,17 @@ export function Projects() {
                         <span aria-hidden="true">·</span>
                         <span>{localized.category}</span>
                         <span aria-hidden="true">·</span>
-                        <span>{localized.status}</span>
+                        <span
+                          className={
+                            selectedProject.status === 'In Progress'
+                              ? 'text-[#7C3AED] dark:text-[#A78BFA]'
+                              : selectedProject.status === 'Completed'
+                                ? 'text-emerald-700 dark:text-emerald-400'
+                                : undefined
+                          }
+                        >
+                          {localized.status}
+                        </span>
                       </div>
                       <h3
                         id="project-modal-title"
@@ -228,9 +279,11 @@ export function Projects() {
                       <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-[#A1A1AA]">
                         {t.projects.contributionHeading}
                       </h4>
-                      <p className="mt-1.5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-                        {localized.contribution}
-                      </p>
+                      {renderContribution(
+                        localized.contribution,
+                        'text-sm text-zinc-700 dark:text-zinc-300',
+                        'space-y-2',
+                      )}
                     </div>
 
                     <div>
