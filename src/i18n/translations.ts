@@ -105,6 +105,15 @@ export interface TranslationSchema {
       Testing: string;
       'Engineering Principles': string;
     };
+    tabLabels: {
+      'Programming Languages': string;
+      Backend: string;
+      'Database & Messaging': string;
+      'Cloud & Infrastructure': string;
+      'Development Tools': string;
+      Testing: string;
+      'Engineering Principles': string;
+    };
   };
   projects: {
     eyebrow: string;
@@ -414,6 +423,15 @@ export const translations: Record<Locale, TranslationSchema> = {
         'Development Tools': 'Dasturlash vositalari',
         Testing: 'Testlash',
         'Engineering Principles': 'Muhandislik tamoyillari',
+      },
+      tabLabels: {
+        'Programming Languages': 'Tillar',
+        Backend: 'Backend',
+        'Database & Messaging': 'DB va Queue',
+        'Cloud & Infrastructure': 'DevOps',
+        'Development Tools': 'Vositalar',
+        Testing: 'Testlash',
+        'Engineering Principles': 'Arxitektura',
       },
     },
     projects: {
@@ -855,6 +873,15 @@ export const translations: Record<Locale, TranslationSchema> = {
         Testing: 'Тестирование',
         'Engineering Principles': 'Инженерные принципы',
       },
+      tabLabels: {
+        'Programming Languages': 'Языки',
+        Backend: 'Бэкенд',
+        'Database & Messaging': 'БД и MQ',
+        'Cloud & Infrastructure': 'DevOps',
+        'Development Tools': 'Инструменты',
+        Testing: 'Тесты',
+        'Engineering Principles': 'Принципы',
+      },
     },
     projects: {
       eyebrow: 'Избранные проекты',
@@ -1292,6 +1319,15 @@ export const translations: Record<Locale, TranslationSchema> = {
         'Development Tools': 'Development Tools',
         Testing: 'Testing',
         'Engineering Principles': 'Engineering Principles',
+      },
+      tabLabels: {
+        'Programming Languages': 'Languages',
+        Backend: 'Backend',
+        'Database & Messaging': 'Data & MQ',
+        'Cloud & Infrastructure': 'DevOps',
+        'Development Tools': 'Tools',
+        Testing: 'Testing',
+        'Engineering Principles': 'Principles',
       },
     },
     projects: {

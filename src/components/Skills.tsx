@@ -47,12 +47,12 @@ export function Skills() {
           <div
             role="tablist"
             aria-label={t.skills.filterAria}
-            className="flex flex-wrap items-center gap-1 self-start rounded-full border border-black/[0.07] bg-black/[0.02] p-1 dark:border-white/[0.07] dark:bg-white/[0.02]"
+            className="flex max-w-full items-center gap-1 self-start overflow-x-auto whitespace-nowrap rounded-full border border-black/[0.07] bg-black/[0.02] p-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] dark:border-white/[0.07] dark:bg-white/[0.02]"
           >
             {(['All', ...SKILL_CATEGORIES] as FilterOption[]).map((category) => {
               const isSelected = selectedCategory === category;
               const label =
-                category === 'All' ? t.skills.allTab : t.skills.categories[category];
+                category === 'All' ? t.skills.allTab : t.skills.tabLabels[category];
               return (
                 <button
                   key={category}
@@ -60,7 +60,7 @@ export function Skills() {
                   type="button"
                   aria-selected={isSelected}
                   onClick={() => setSelectedCategory(category)}
-                  className={`relative rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                  className={`relative shrink-0 whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 ${
                     isSelected
                       ? 'text-zinc-950 dark:text-[#FAFAFA]'
                       : 'text-zinc-500 hover:text-zinc-950 dark:text-[#8E8E93] dark:hover:text-[#FAFAFA]'
