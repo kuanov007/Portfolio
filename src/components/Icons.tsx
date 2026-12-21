@@ -17,6 +17,7 @@ import {
   Mail,
   Network,
   Package,
+  Phone,
   Send,
   Server,
   ShieldCheck,
@@ -30,7 +31,7 @@ export function SocialBrandIcon({
   id,
   className = 'w-4 h-4',
 }: {
-  id: 'github' | 'linkedin' | 'telegram' | 'email';
+  id: 'github' | 'linkedin' | 'telegram' | 'email' | 'phone';
   className?: string;
 }) {
   switch (id) {
@@ -71,6 +72,8 @@ export function SocialBrandIcon({
       return <Send className={className} aria-hidden="true" />;
     case 'email':
       return <Mail className={className} aria-hidden="true" />;
+    case 'phone':
+      return <Phone className={className} aria-hidden="true" />;
   }
 }
 

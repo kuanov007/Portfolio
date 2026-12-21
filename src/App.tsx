@@ -3,16 +3,17 @@ import { FileWarning, Mail, X } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { About } from './components/About';
 import { Achievements } from './components/Achievements';
+import { Certifications } from './components/Certifications';
 import { Contact } from './components/Contact';
+import { CursorSpotlight } from './components/CursorSpotlight';
 import { Education } from './components/Education';
 import { EngineeringHighlights } from './components/EngineeringHighlights';
 import { Experience } from './components/Experience';
 import { Footer } from './components/Footer';
-import { Hero } from './components/Hero';
 import { Languages } from './components/Languages';
-import { NAV_SECTIONS, Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
 import { ScrollProgress } from './components/ScrollProgress';
+import { SIDEBAR_NAV_SECTIONS, Sidebar } from './components/Sidebar';
 import { Skills } from './components/Skills';
 import { DEVELOPER_PROFILE } from './data/profile';
 import { useActiveSection } from './hooks/useActiveSection';
@@ -20,7 +21,7 @@ import { useCvDownload } from './hooks/useCvDownload';
 import { useTheme } from './hooks/useTheme';
 import { useTranslation } from './i18n/useTranslation';
 
-const SECTION_IDS = NAV_SECTIONS.map((item) => item.id);
+const SECTION_IDS = SIDEBAR_NAV_SECTIONS.map((item) => item.id);
 
 export default function App() {
   const { t } = useTranslation();
@@ -61,48 +62,61 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FAFAFA] text-zinc-950 transition-colors duration-200 dark:bg-[#09090B] dark:text-[#FAFAFA]">
+      <div
+        id="top"
+        className="relative min-h-screen bg-[#FAFAFA] text-zinc-950 transition-colors duration-200 selection:bg-[#7C3AED]/20 selection:text-zinc-950 dark:bg-[#09090B] dark:text-[#FAFAFA] dark:selection:bg-[#8B5CF6]/30 dark:selection:text-[#FAFAFA]"
+      >
         <ScrollProgress />
+        <CursorSpotlight />
 
         <a
-          href="#home"
+          href="#content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-zinc-950 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white dark:focus:bg-[#FAFAFA] dark:focus:text-[#09090B]"
         >
           {t.meta.skipToContent}
         </a>
 
-        <Navbar activeSection={activeSection} theme={theme} onToggleTheme={toggleTheme} />
+        <div className="mx-auto min-h-screen max-w-screen-xl px-6 py-12 md:px-12 md:py-20 lg:px-24 lg:py-0">
+          <div className="lg:flex lg:justify-between lg:gap-8">
+            <Sidebar
+              activeSection={activeSection}
+              theme={theme}
+              onToggleTheme={toggleTheme}
+              onDownloadCv={handleDownloadCv}
+              onPreviewCv={handlePreviewCv}
+              isCheckingCv={isCheckingCv}
+            />
 
-        <main>
-          <Hero
-            onDownloadCv={handleDownloadCv}
-            onPreviewCv={handlePreviewCv}
-            isCheckingCv={isCheckingCv}
-          />
-          <About />
-          <Experience />
-          <Skills />
-          <Projects />
-          <EngineeringHighlights />
-          <Achievements />
+            <main id="content" className="pt-16 lg:w-1/2 lg:py-24">
+              <About />
+              <Experience />
+              <Projects />
+              <Certifications />
+              <Skills />
+              <EngineeringHighlights />
+              <Achievements />
 
-          {/* Education, Certifications & Languages */}
-          <section
-            id="credentials"
-            className="border-b border-black/[0.06] py-24 sm:py-32 dark:border-white/[0.06]"
-          >
-            <div className="mx-auto max-w-5xl px-5 sm:px-8">
-              <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:gap-12">
-                <Education />
-                <Languages />
-              </div>
-            </div>
-          </section>
+              <section
+                id="credentials"
+                aria-label={t.credentials.educationHeading}
+                className="mb-24 scroll-mt-24 lg:mb-32"
+              >
+                <div className="sticky top-0 z-20 -mx-6 mb-6 bg-[#FAFAFA]/80 px-6 py-4 backdrop-blur md:-mx-12 md:px-12 lg:sr-only dark:bg-[#09090B]/80">
+                  <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-950 dark:text-[#FAFAFA]">
+                    {t.credentials.educationEyebrow}
+                  </h2>
+                </div>
+                <div className="space-y-12">
+                  <Education />
+                  <Languages />
+                </div>
+              </section>
 
-          <Contact onNotify={handleNotify} />
-        </main>
-
-        <Footer onDownloadCv={handleDownloadCv} isCheckingCv={isCheckingCv} />
+              <Contact onNotify={handleNotify} />
+              <Footer />
+            </main>
+          </div>
+        </div>
 
         {/* Missing CV Fallback Modal */}
         <AnimatePresence>
@@ -129,7 +143,7 @@ export default function App() {
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-center gap-3">
                     <FileWarning
-                      className="h-5 w-5 text-[#7C3AED] dark:text-[#8B5CF6] shrink-0"
+                      className="h-5 w-5 shrink-0 text-[#7C3AED] dark:text-[#8B5CF6]"
                       aria-hidden="true"
                     />
                     <h3

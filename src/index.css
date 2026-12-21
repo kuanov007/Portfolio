@@ -178,6 +178,25 @@
   opacity: 1;
 }
 
+/* Full-page subtle mouse-tracking cursor spotlight */
+.cursor-spotlight {
+  --mx: 50%;
+  --my: 35%;
+  background: radial-gradient(
+    600px circle at var(--mx) var(--my),
+    rgba(124, 58, 237, 0.055),
+    transparent 80%
+  );
+}
+
+.dark .cursor-spotlight {
+  background: radial-gradient(
+    600px circle at var(--mx) var(--my),
+    rgba(139, 92, 246, 0.1),
+    transparent 80%
+  );
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -190,7 +209,8 @@
   }
 
   .spotlight-card::before,
-  .spotlight-card::after {
+  .spotlight-card::after,
+  .cursor-spotlight {
     display: none;
   }
 }

@@ -4,7 +4,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { SUPPORTED_LOCALES, type Locale } from '../i18n/translations';
 import { useTranslation } from '../i18n/useTranslation';
 
-export function LanguageSelector() {
+interface LanguageSelectorProps {
+  dropUp?: boolean;
+}
+
+export function LanguageSelector({ dropUp = false }: LanguageSelectorProps) {
   const { locale, setLocale, t } = useTranslation();
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -88,11 +92,23 @@ export function LanguageSelector() {
           <motion.div
             role="listbox"
             aria-label={t.nav.languageSelectorAria}
-            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: -4, scale: 0.96 }}
+            initial={
+              prefersReducedMotion
+                ? { opacity: 1 }
+                : { opacity: 0, y: dropUp ? 4 : -4, scale: 0.96 }
+            }
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.96 }}
+            exit={
+              prefersReducedMotion
+                ? { opacity: 0 }
+                : { opacity: 0, y: dropUp ? 4 : -4, scale: 0.96 }
+            }
             transition={{ duration: prefersReducedMotion ? 0 : 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute right-0 mt-2.5 w-24 origin-top-right overflow-hidden rounded-xl border border-black/[0.08] bg-white/95 p-1 shadow-xl backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#0D0D10]/95"
+            className={`absolute z-40 w-24 overflow-hidden rounded-xl border border-black/[0.08] bg-white/95 p-1 shadow-xl backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#0D0D10]/95 ${
+              dropUp
+                ? 'bottom-full left-0 mb-2 origin-bottom-left lg:left-auto lg:right-0 lg:origin-bottom-right'
+                : 'right-0 mt-2.5 origin-top-right'
+            }`}
           >
             {SUPPORTED_LOCALES.map((item, idx) => {
               const isSelected = item.code === locale;

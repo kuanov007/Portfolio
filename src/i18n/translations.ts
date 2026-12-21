@@ -17,6 +17,7 @@ export interface TranslationSchema {
     experience: string;
     skills: string;
     projects: string;
+    certifications: string;
     achievements: string;
     contact: string;
     letsTalk: string;
@@ -170,6 +171,19 @@ export interface TranslationSchema {
       context: string;
     }[];
   };
+  certifications: {
+    eyebrow: string;
+    heading: string;
+    verifiedCountLabel: string;
+    verifyLabel: string;
+    copiedLabel: string;
+    copyAriaPrefix: string;
+    verifyAriaPrefix: string;
+    descriptions: Record<
+      'java-basic' | 'oop-patterns' | 'rest-api' | 'sql-intermediate' | 'google-linux-sql',
+      string
+    >;
+  };
   credentials: {
     educationEyebrow: string;
     educationHeading: string;
@@ -257,6 +271,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       experience: 'Tajriba',
       skills: "Ko'nikmalar",
       projects: 'Loyihalar',
+      certifications: 'Sertifikatlar',
       achievements: 'Yutuqlar',
       contact: 'Aloqa',
       letsTalk: "Bog'lanish",
@@ -608,6 +623,27 @@ export const translations: Record<Locale, TranslationSchema> = {
         },
       ],
     },
+    certifications: {
+      eyebrow: 'LITSENZIYA VA SERTIFIKATLAR',
+      heading: 'Tasdiqlangan sertifikatlar',
+      verifiedCountLabel: 'ta tasdiqlangan',
+      verifyLabel: 'Tekshirish',
+      copiedLabel: 'Nusxalandi',
+      copyAriaPrefix: 'Sertifikat ID raqamini nusxalash',
+      verifyAriaPrefix: 'Sertifikatni tekshirish',
+      descriptions: {
+        'java-basic':
+          "Java asoslari, obyektga yo'naltirilgan dasturlash (OOP) va standart kutubxonalar bilan ishlash.",
+        'oop-patterns':
+          "Obyektga yo'naltirilgan arxitektura, SOLID tamoyillari va amaliy dasturlash patternlari.",
+        'rest-api':
+          "REST API bilan ishlash, HTTP metodlar, JSON ma'lumotlarini qayta ishlash va backend integratsiya.",
+        'sql-intermediate':
+          "Murakkab JOIN so'rovlari, ichki so'rovlar, agregatsiya va tahliliy SQL bilan ishlash.",
+        'google-linux-sql':
+          "Linux terminalida ishlash, tizim huquqlari va SQL ma'lumotlar bazasi asoslari.",
+      },
+    },
     credentials: {
       educationEyebrow: "Ta'lim va sertifikatlar",
       educationHeading: "Ta'lim va sertifikatlar",
@@ -706,6 +742,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       experience: 'Опыт',
       skills: 'Навыки',
       projects: 'Проекты',
+      certifications: 'Сертификаты',
       achievements: 'Достижения',
       contact: 'Контакты',
       letsTalk: 'Связаться',
@@ -1056,6 +1093,27 @@ export const translations: Record<Locale, TranslationSchema> = {
         },
       ],
     },
+    certifications: {
+      eyebrow: 'ЛИЦЕНЗИИ И СЕРТИФИКАТЫ',
+      heading: 'Подтверждённые сертификаты',
+      verifiedCountLabel: 'подтверждено',
+      verifyLabel: 'Проверить',
+      copiedLabel: 'Скопировано',
+      copyAriaPrefix: 'Скопировать ID сертификата',
+      verifyAriaPrefix: 'Проверить сертификат',
+      descriptions: {
+        'java-basic':
+          'Основы Java, объектно-ориентированное программирование (ООП) и работа со стандартными библиотеками.',
+        'oop-patterns':
+          'Объектно-ориентированная архитектура, принципы SOLID и практические паттерны проектирования.',
+        'rest-api':
+          'Работа с REST API, HTTP-методами, обработкой JSON и бэкенд-интеграцией.',
+        'sql-intermediate':
+          'Сложные JOIN-запросы, подзапросы, агрегация и аналитические SQL-запросы.',
+        'google-linux-sql':
+          'Работа в командной строке Linux, права доступа и основы SQL-запросов.',
+      },
+    },
     credentials: {
       educationEyebrow: 'Академическая база и сертификаты',
       educationHeading: 'Образование и сертификаты',
@@ -1154,6 +1212,7 @@ export const translations: Record<Locale, TranslationSchema> = {
       experience: 'Experience',
       skills: 'Skills',
       projects: 'Projects',
+      certifications: 'Certifications',
       achievements: 'Achievements',
       contact: 'Contact',
       letsTalk: "Let's Talk",
@@ -1503,6 +1562,27 @@ export const translations: Record<Locale, TranslationSchema> = {
             'Recognized for consistency, technical rigor, and engineering progress in Java Backend Development.',
         },
       ],
+    },
+    certifications: {
+      eyebrow: 'LICENSES & CERTIFICATIONS',
+      heading: 'Verified Certifications',
+      verifiedCountLabel: 'Verified',
+      verifyLabel: 'Verify',
+      copiedLabel: 'Copied',
+      copyAriaPrefix: 'Copy credential ID for',
+      verifyAriaPrefix: 'Verify credential for',
+      descriptions: {
+        'java-basic':
+          'Core Java fundamentals, object-oriented programming, and standard library problem solving.',
+        'oop-patterns':
+          'Object-oriented architecture, SOLID principles, and practical software design patterns.',
+        'rest-api':
+          'RESTful API consumption, HTTP methods, JSON data handling, and backend integration.',
+        'sql-intermediate':
+          'Complex joins, subqueries, aggregations, and analytical SQL querying.',
+        'google-linux-sql':
+          'Linux command-line operations, system permissions, and foundational SQL database querying.',
+      },
     },
     credentials: {
       educationEyebrow: 'Academic & Credentials',

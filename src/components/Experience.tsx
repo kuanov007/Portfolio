@@ -9,146 +9,128 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="border-b border-black/[0.06] py-24 sm:py-32 dark:border-white/[0.06]"
+      aria-label={t.nav.experience}
+      className="mb-24 scroll-mt-24 lg:mb-32"
     >
-      <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16, filter: 'blur(4px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-2xl"
-        >
-          <p className="font-mono text-xs tracking-[0.12em] text-zinc-500 dark:text-[#8E8E93]">
-            {t.experience.eyebrow}
-          </p>
-          <h2 className="mt-3.5 text-3xl font-bold tracking-[-0.025em] text-zinc-950 sm:text-4xl dark:text-[#FAFAFA]">
-            {t.experience.heading}
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base dark:text-[#8E8E93]">
-            {t.experience.subheading}
-          </p>
-        </motion.div>
+      <div className="sticky top-0 z-20 -mx-6 mb-6 bg-[#FAFAFA]/80 px-6 py-4 backdrop-blur md:-mx-12 md:px-12 lg:sr-only dark:bg-[#09090B]/80">
+        <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-950 dark:text-[#FAFAFA]">
+          {t.nav.experience}
+        </h2>
+      </div>
 
-        {/* Primary Role: Editorial Two-Column Hairline Layout */}
+      <div className="group/list space-y-6">
+        {/* Primary Role: TENZORSOFT */}
         <motion.article
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-16 grid grid-cols-1 gap-8 border-t border-black/[0.06] pt-10 lg:grid-cols-12 lg:gap-12 dark:border-white/[0.06]"
+          transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="group relative -mx-4 rounded-xl px-4 py-5 transition-all duration-200 hover:bg-black/[0.025] hover:shadow-[inset_0_1px_0_0_rgba(0,0,0,0.04)] lg:group-hover/list:opacity-50 lg:hover:!opacity-100 dark:hover:bg-white/[0.03] dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
         >
-          {/* Meta Column */}
-          <div className="lg:col-span-4">
-            <p className="font-mono text-xs tabular-nums text-zinc-500 dark:text-[#8E8E93]">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-8 sm:gap-6">
+            <header className="pt-0.5 font-mono text-[11px] font-medium uppercase tracking-wide text-zinc-500 sm:col-span-2 dark:text-[#6E6E73]">
               {t.experience.tenzorsoft.period}
-            </p>
-            <h3 className="mt-2 text-2xl font-bold tracking-tight text-zinc-950 dark:text-[#FAFAFA]">
-              {t.experience.tenzorsoft.position}
-            </h3>
-            <p className="mt-1.5 flex flex-wrap items-center gap-2 font-mono text-xs text-zinc-500 dark:text-[#8E8E93]">
-              <span className="font-medium text-[#7C3AED] dark:text-[#8B5CF6]">
-                {PRIMARY_EXPERIENCE.company}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>{t.experience.softwareEngineeringLabel}</span>
-            </p>
+            </header>
 
-            {/* Associated Stack */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[11px] text-zinc-500 dark:text-[#6E6E73]">
-              {PRIMARY_EXPERIENCE.technologies.map((tech, idx) => (
-                <span key={tech} className="inline-flex items-center gap-2">
-                  <span>{tech}</span>
-                  {idx < PRIMARY_EXPERIENCE.technologies.length - 1 && (
-                    <span aria-hidden="true" className="opacity-50">
-                      ·
-                    </span>
-                  )}
-                </span>
-              ))}
-            </div>
-          </div>
+            <div className="sm:col-span-6">
+              <h3 className="text-[15px] font-semibold leading-snug text-zinc-950 transition-colors group-hover:text-[#7C3AED] dark:text-[#FAFAFA] dark:group-hover:text-[#A78BFA]">
+                {t.experience.tenzorsoft.position}
+                <span className="mx-1.5 text-zinc-400 dark:text-zinc-600">·</span>
+                <span>{PRIMARY_EXPERIENCE.company}</span>
+              </h3>
+              <p className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-[#6E6E73]">
+                {t.experience.softwareEngineeringLabel}
+              </p>
 
-          {/* Content Column */}
-          <div className="lg:col-span-8">
-            <p className="text-sm leading-[1.75] text-zinc-600 sm:text-[15px] dark:text-[#8E8E93]">
-              {t.experience.tenzorsoft.description}
-            </p>
+              <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-[#8E8E93]">
+                {t.experience.tenzorsoft.description}
+              </p>
 
-            {/* Hairline Contribution Rows (No Nested Boxes) */}
-            <div className="mt-10 divide-y divide-black/[0.06] border-t border-black/[0.06] dark:divide-white/[0.06] dark:border-white/[0.06]">
-              {t.experience.tenzorsoft.contributions.map((item) => (
-                <div key={item.code} className="py-6 first:pt-6 last:pb-0">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs tabular-nums text-[#7C3AED] dark:text-[#8B5CF6]">
-                      {item.code}.
-                    </span>
-                    <h4 className="text-sm font-semibold tracking-tight text-zinc-950 dark:text-[#FAFAFA]">
-                      {item.title}
+              {/* Compact Contributions */}
+              <div className="mt-5 space-y-4">
+                {t.experience.tenzorsoft.contributions.map((item) => (
+                  <div key={item.code}>
+                    <h4 className="flex items-baseline gap-2 text-xs font-semibold text-zinc-900 dark:text-zinc-200">
+                      <span className="font-mono text-[11px] tabular-nums text-[#7C3AED] dark:text-[#8B5CF6]">
+                        {item.code}.
+                      </span>
+                      <span>{item.title}</span>
                     </h4>
+                    <ul className="mt-1.5 space-y-1 pl-5 text-xs leading-relaxed text-zinc-600 dark:text-[#8E8E93]">
+                      {item.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="relative before:absolute before:-left-3 before:top-2 before:h-px before:w-1.5 before:bg-zinc-400/70 dark:before:bg-zinc-600"
+                        >
+                          {bullet}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ul className="mt-3 space-y-2 pl-6 text-sm leading-relaxed text-zinc-600 dark:text-[#8E8E93]">
-                    {item.bullets.map((bullet) => (
-                      <li key={bullet} className="relative before:absolute before:-left-3.5 before:top-2.5 before:h-px before:w-2 before:bg-zinc-400/70 dark:before:bg-zinc-600">
-                        {bullet}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+                ))}
+              </div>
+
+              {/* Quiet technology list */}
+              <ul
+                className="mt-5 flex flex-wrap gap-1.5"
+                aria-label={t.experience.stackLabel}
+              >
+                {PRIMARY_EXPERIENCE.technologies.map((tech) => (
+                  <li
+                    key={tech}
+                    className="rounded-full bg-[#7C3AED]/[0.08] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#6D28D9] dark:bg-[#8B5CF6]/12 dark:text-[#C4B5FD]"
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </motion.article>
 
-        {/* Additional Experience */}
-        <div className="mt-16 border-t border-black/[0.06] pt-10 dark:border-white/[0.06]">
-          <p className="font-mono text-xs tracking-[0.12em] text-zinc-500 dark:text-[#6E6E73]">
-            {t.experience.additionalHeading}
-          </p>
+        {/* Additional Experience: ROBOTIS */}
+        {ADDITIONAL_EXPERIENCE.map((role) => (
+          <motion.article
+            key={role.id}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="group relative -mx-4 rounded-xl px-4 py-5 transition-all duration-200 hover:bg-black/[0.025] hover:shadow-[inset_0_1px_0_0_rgba(0,0,0,0.04)] lg:group-hover/list:opacity-50 lg:hover:!opacity-100 dark:hover:bg-white/[0.03] dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06)]"
+          >
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-8 sm:gap-6">
+              <header className="pt-0.5 font-mono text-[11px] font-medium uppercase tracking-wide text-zinc-500 sm:col-span-2 dark:text-[#6E6E73]">
+                {t.experience.robotis.period}
+              </header>
 
-          <div className="mt-8 space-y-10">
-            {ADDITIONAL_EXPERIENCE.map((role) => (
-              <motion.article
-                key={role.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-12"
-              >
-                <div className="lg:col-span-4">
-                  <p className="font-mono text-xs tabular-nums text-zinc-500 dark:text-[#8E8E93]">
-                    {t.experience.robotis.period}
-                  </p>
-                  <h3 className="mt-2 text-lg font-semibold tracking-tight text-zinc-950 dark:text-[#FAFAFA]">
-                    {t.experience.robotis.position}
-                  </h3>
-                  <p className="mt-1 flex flex-wrap items-center gap-2 font-mono text-xs text-zinc-500 dark:text-[#8E8E93]">
-                    <span className="text-zinc-800 dark:text-zinc-300">{role.company}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{t.experience.robotis.categoryLabel}</span>
-                  </p>
-                </div>
+              <div className="sm:col-span-6">
+                <h3 className="text-[15px] font-semibold leading-snug text-zinc-950 transition-colors group-hover:text-[#7C3AED] dark:text-[#FAFAFA] dark:group-hover:text-[#A78BFA]">
+                  {t.experience.robotis.position}
+                  <span className="mx-1.5 text-zinc-400 dark:text-zinc-600">·</span>
+                  <span>{role.company}</span>
+                </h3>
+                <p className="mt-0.5 font-mono text-[11px] text-zinc-500 dark:text-[#6E6E73]">
+                  {t.experience.robotis.categoryLabel}
+                </p>
 
-                <div className="lg:col-span-8">
-                  <p className="text-sm leading-relaxed text-zinc-600 dark:text-[#8E8E93]">
-                    {t.experience.robotis.description}
-                  </p>
-                  <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-zinc-600 sm:grid-cols-2 dark:text-[#8E8E93]">
-                    {t.experience.robotis.responsibilities.map((resp) => (
-                      <li
-                        key={resp}
-                        className="relative pl-4 before:absolute before:left-0 before:top-2.5 before:h-px before:w-2 before:bg-zinc-400/70 dark:before:bg-zinc-600"
-                      >
-                        {resp}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </div>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-[#8E8E93]">
+                  {t.experience.robotis.description}
+                </p>
+
+                <ul className="mt-3 space-y-1 pl-3 text-xs leading-relaxed text-zinc-600 dark:text-[#8E8E93]">
+                  {t.experience.robotis.responsibilities.map((resp) => (
+                    <li
+                      key={resp}
+                      className="relative before:absolute before:-left-3 before:top-2 before:h-px before:w-1.5 before:bg-zinc-400/70 dark:before:bg-zinc-600"
+                    >
+                      {resp}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </motion.article>
+        ))}
       </div>
     </section>
   );

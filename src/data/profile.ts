@@ -1,5 +1,5 @@
 export interface SocialLink {
-  id: 'github' | 'linkedin' | 'email' | 'telegram';
+  id: 'github' | 'linkedin' | 'email' | 'phone' | 'telegram';
   label: string;
   handle: string;
   href: string;
@@ -56,6 +56,8 @@ export const DEVELOPER_PROFILE = {
     subheading:
       'Have an interesting backend project, engineering opportunity, or technical discussion in mind? Feel free to reach out.',
     email: 'kuanovt1@gmail.com',
+    phone: '+998 93 777 68 12',
+    phoneHref: 'tel:+998937776812',
   },
   footer: {
     tagline: 'Building reliable systems, one solution at a time.',
@@ -102,6 +104,13 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: 'Email',
     handle: 'kuanovt1@gmail.com',
     href: 'mailto:kuanovt1@gmail.com',
+    external: false,
+  },
+  {
+    id: 'phone',
+    label: 'Phone',
+    handle: '+998 93 777 68 12',
+    href: 'tel:+998937776812',
     external: false,
   },
   {
