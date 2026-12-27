@@ -262,7 +262,7 @@ export interface TranslationSchema {
 export const translations: Record<Locale, TranslationSchema> = {
   uz: {
     meta: {
-      pageTitle: 'Azamat Kuanov | Java Backend Developer',
+      pageTitle: 'Azamat Kuanov — Java & Kotlin Backend Developer',
       skipToContent: "Asosiy kontentga o'tish",
     },
     nav: {
@@ -733,7 +733,7 @@ export const translations: Record<Locale, TranslationSchema> = {
   },
   ru: {
     meta: {
-      pageTitle: 'Azamat Kuanov | Java Backend Developer',
+      pageTitle: 'Azamat Kuanov — Java & Kotlin Backend Developer',
       skipToContent: 'Перейти к основному содержимому',
     },
     nav: {
@@ -1203,7 +1203,7 @@ export const translations: Record<Locale, TranslationSchema> = {
   },
   en: {
     meta: {
-      pageTitle: 'Azamat Kuanov | Java Backend Developer',
+      pageTitle: 'Azamat Kuanov — Java & Kotlin Backend Developer',
       skipToContent: 'Skip to main content',
     },
     nav: {
