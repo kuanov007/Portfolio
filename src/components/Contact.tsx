@@ -23,7 +23,12 @@ interface ContactFormValues {
 }
 
 type ContactErrorKey = keyof TranslationSchema['contact']['form']['errors'];
-type ContactFormErrors = Partial<Record<keyof ContactFormValues, ContactErrorKey>>;
+type ContactFormErrors = {
+  name?: ContactErrorKey;
+  email?: ContactErrorKey | 'emailSelfBlocked';
+  subject?: ContactErrorKey;
+  message?: ContactErrorKey;
+};
 type SubmissionState =
   | { type: 'idle' }
   | { type: 'submitting' }
@@ -41,9 +46,31 @@ const INITIAL_FORM: ContactFormValues = {
   message: '',
 };
 
+const BLOCKED_SENDER_EMAILS = new Set([
+  'kuanovt1@gmail.com',
+  'azamat@azamatkuanov.uz',
+]);
+const SELF_EMAIL_ERROR_MESSAGE = 'Please enter your own email address.';
+const COOLDOWN_SECONDS = 60;
+const COOLDOWN_STORAGE_KEY = 'contact_form_cooldown_until';
+
+function getRemainingCooldownSeconds(): number {
+  try {
+    const raw = window.localStorage.getItem(COOLDOWN_STORAGE_KEY);
+    if (!raw) return 0;
+    const until = Number(raw);
+    if (!Number.isFinite(until)) return 0;
+    const remaining = Math.ceil((until - Date.now()) / 1000);
+    return remaining > 0 ? remaining : 0;
+  } catch {
+    return 0;
+  }
+}
+
 function validateForm(values: ContactFormValues): ContactFormErrors {
   const errors: ContactFormErrors = {};
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const normalizedEmail = values.email.trim().toLowerCase();
 
   if (!values.name.trim()) {
     errors.name = 'nameRequired';
@@ -51,10 +78,12 @@ function validateForm(values: ContactFormValues): ContactFormErrors {
     errors.name = 'nameMin';
   }
 
-  if (!values.email.trim()) {
+  if (!normalizedEmail) {
     errors.email = 'emailRequired';
-  } else if (!emailRegex.test(values.email.trim())) {
+  } else if (!emailRegex.test(normalizedEmail)) {
     errors.email = 'emailInvalid';
+  } else if (BLOCKED_SENDER_EMAILS.has(normalizedEmail)) {
+    errors.email = 'emailSelfBlocked';
   }
 
   if (!values.subject.trim()) {
@@ -78,6 +107,10 @@ export function Contact({ onNotify }: ContactProps) {
   const [values, setValues] = useState<ContactFormValues>(INITIAL_FORM);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [submissionState, setSubmissionState] = useState<SubmissionState>({ type: 'idle' });
+  const [website, setWebsite] = useState('');
+  const [cooldownRemaining, setCooldownRemaining] = useState<number>(() =>
+    typeof window !== 'undefined' ? getRemainingCooldownSeconds() : 0
+  );
   const [copiedPhone, setCopiedPhone] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
 
@@ -88,6 +121,26 @@ export function Contact({ onNotify }: ContactProps) {
       }
     };
   }, []);
+
+  const isSubmitting = submissionState.type === 'submitting';
+  const isCoolingDown = cooldownRemaining > 0;
+
+  useEffect(() => {
+    if (!isCoolingDown) return;
+    const timer = window.setInterval(() => {
+      const next = getRemainingCooldownSeconds();
+      setCooldownRemaining(next);
+      if (next <= 0) {
+        window.clearInterval(timer);
+        try {
+          window.localStorage.removeItem(COOLDOWN_STORAGE_KEY);
+        } catch {
+          // Ignore storage access errors
+        }
+      }
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [isCoolingDown]);
 
   const handleCopyPhone = async (phone: string) => {
     try {
@@ -111,8 +164,6 @@ export function Contact({ onNotify }: ContactProps) {
     }, 2000);
   };
 
-  const isSubmitting = submissionState.type === 'submitting';
-
   const handleChange = (field: keyof ContactFormValues, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
@@ -129,7 +180,12 @@ export function Contact({ onNotify }: ContactProps) {
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (isSubmitting) return;
+    if (isSubmitting || isCoolingDown) return;
+
+    // Silently ignore submissions where the hidden honeypot field was filled
+    if (website.trim().length > 0) {
+      return;
+    }
 
     const validationErrors = validateForm(values);
     if (Object.keys(validationErrors).length > 0) {
@@ -147,6 +203,13 @@ export function Contact({ onNotify }: ContactProps) {
         message: values.message.trim(),
       });
 
+      const cooldownUntil = Date.now() + COOLDOWN_SECONDS * 1000;
+      try {
+        window.localStorage.setItem(COOLDOWN_STORAGE_KEY, String(cooldownUntil));
+      } catch {
+        // Ignore storage access errors
+      }
+      setCooldownRemaining(COOLDOWN_SECONDS);
       setValues(INITIAL_FORM);
       setErrors({});
       setSubmissionState({ type: 'success' });
@@ -189,6 +252,23 @@ export function Contact({ onNotify }: ContactProps) {
         </p>
 
         <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+          {/* Hidden honeypot field to catch automated bots */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed -left-[9999px] top-auto h-px w-px overflow-hidden opacity-0"
+          >
+            <label htmlFor="contact-website">Website</label>
+            <input
+              id="contact-website"
+              name="website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(e) => setWebsite(e.target.value)}
+            />
+          </div>
+
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label
@@ -255,7 +335,11 @@ export function Contact({ onNotify }: ContactProps) {
                   className="mt-1 flex items-center gap-1.5 text-xs text-red-600 dark:text-red-400"
                 >
                   <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>{t.contact.form.errors[errors.email]}</span>
+                  <span>
+                    {errors.email === 'emailSelfBlocked'
+                      ? SELF_EMAIL_ERROR_MESSAGE
+                      : t.contact.form.errors[errors.email]}
+                  </span>
                 </p>
               )}
             </div>
@@ -372,7 +456,7 @@ export function Contact({ onNotify }: ContactProps) {
             </p>
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || isCoolingDown}
               className="group inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-full bg-zinc-950 px-5 py-2 text-xs font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#FAFAFA] dark:text-[#09090B] dark:hover:bg-zinc-200 whitespace-nowrap"
             >
               {isSubmitting ? (
@@ -380,6 +464,8 @@ export function Contact({ onNotify }: ContactProps) {
                   <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                   <span>{t.contact.form.submittingButton}</span>
                 </>
+              ) : isCoolingDown ? (
+                <span className="tabular-nums">Wait {cooldownRemaining}s</span>
               ) : (
                 <>
                   <Send
